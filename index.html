@@ -81,7 +81,7 @@
     .skip-link:focus { transform: none; }
 
     .container { width: min(var(--container), calc(100% - 36px)); margin-inline: auto; }
-    .section { padding-block: 44px; }
+    .section { padding-block: 40px; }
     .section-head {
       display: flex; align-items: center; justify-content: space-between;
       flex-wrap: wrap; gap: 16px; margin-bottom: 22px;
@@ -97,7 +97,7 @@
       stroke-linejoin: round; vertical-align: -.18em;
     }
 
-    /* الترويسة العلوية النظيفة */
+    /* الترويسة العلوية */
     .site-header {
       position: sticky; top: 0; z-index: 100;
       background: rgba(16, 18, 21, 0.88);
@@ -117,7 +117,6 @@
     }
     .brand-name { font-family: var(--font-head); font-size: 1.2rem; font-weight: 700; color: #fff; }
 
-    /* شريط التنقل بأزرار كبسولية متناسقة */
     .nav-pills {
       display: flex; align-items: center; gap: 8px;
       overflow-x: auto; scrollbar-width: none; padding-block: 4px;
@@ -145,7 +144,7 @@
       border: 1px solid var(--border); background: var(--surface); color: #fff;
     }
 
-    /* الواجهة الرئيسية الكاملة الإطار بروح الصورة المرجعية */
+    /* الواجهة الرئيسية */
     .hero {
       position: relative;
       min-height: min(82dvh, 720px);
@@ -172,7 +171,6 @@
     .hero-tagline {
       display: inline-block; margin-bottom: 10px;
       color: var(--gold-bright); font-size: .95rem; font-weight: 500;
-      letter-spacing: .2px;
     }
     .hero-title {
       margin: 0 0 12px;
@@ -215,7 +213,7 @@
     .hero-quote-main { color: var(--gold-bright); font-family: var(--font-head); font-size: 1.08rem; font-weight: 700; }
     .hero-quote-sub { color: var(--muted); font-size: .85rem; }
 
-    /* شريط الأذكار الهادئ */
+    /* شريط الأذكار */
     .ticker {
       border-bottom: 1px solid var(--border);
       background: var(--bg-elev);
@@ -233,10 +231,22 @@
       to { transform: translateX(100vw); }
     }
 
-    /* الأدوات السريعة: القرآن + حديث اليوم في شبكة متوازنة */
-    .tools-grid {
-      display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px;
+    /* الصور الفاصلة بين الأقسام */
+    .inter-banner { padding-block: 14px; }
+    .inter-logo { max-width: 440px; margin: 0 auto; }
+    .inter-logo img {
+      width: 100%; height: auto; border-radius: 14px;
+      -webkit-mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 58%, transparent 100%);
+      mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 58%, transparent 100%);
     }
+    .artwork-card {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; max-width: 960px; margin: 0 auto;
+    }
+    .artwork-card img { width: 100%; height: auto; border-radius: 12px; }
+
+    /* القرآن وحديث اليوم */
+    .tools-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
     .panel {
       background: var(--bg-elev); border: 1px solid var(--border);
       border-radius: 16px; padding: 22px;
@@ -313,35 +323,21 @@
     .swipe-hint { margin: 0 0 8px; color: var(--gold-bright); font-size: .8rem; font-weight: 700; }
     .no-results { display: none; padding: 18px 0; color: var(--gold-bright); }
 
-    /* قسم الأدب والقصائد (أنيق ومختصر دون تكديس صور متتالية) */
-    .lit-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px; align-items: start; }
+    /* القصيدة */
     .poem-box {
       background: var(--bg-elev); border: 1px solid var(--border);
-      border-radius: 16px; padding: 22px;
+      border-radius: 16px; padding: 24px; max-width: 860px; margin: 0 auto;
     }
-    .poem-title { margin: 0 0 12px; font-family: var(--font-head); font-size: 1.5rem; color: #fff; }
+    .poem-title { margin: 0 0 12px; font-family: var(--font-head); font-size: 1.55rem; color: #fff; }
     .verse {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px;
-      padding: 6px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
-      font-family: var(--font-head); font-size: 1.08rem; color: var(--gold-bright);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px;
+      padding: 7px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      font-family: var(--font-head); font-size: 1.12rem; color: var(--gold-bright);
     }
     .verse:last-of-type { border-bottom: 0; }
     .verse span:first-child { text-align: left; }
     .verse span:last-child { text-align: right; }
-    .poem-sign { margin-top: 12px; color: var(--muted); font-size: .88rem; }
-
-    .artwork-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .tab-btn {
-      padding: 6px 13px; border-radius: 999px;
-      border: 1px solid var(--border); background: var(--surface);
-      color: var(--ink); font-size: .84rem;
-    }
-    .tab-btn.active { background: var(--gold); border-color: var(--gold); color: #141210; font-weight: 700; }
-    .artwork-stage img {
-      width: 100%; border-radius: 12px; border: 1px solid var(--border);
-      max-height: 360px; object-fit: cover;
-    }
-    .artwork-caption { margin: 10px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.75; }
+    .poem-sign { margin-top: 12px; color: var(--muted); font-size: .9rem; }
 
     /* إرسال كتاب ومشاركة الموقع */
     .bottom-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; }
@@ -431,7 +427,7 @@
     }
 
     @media (max-width: 960px) {
-      .tools-grid, .lit-grid, .bottom-grid { grid-template-columns: 1fr; }
+      .tools-grid, .bottom-grid { grid-template-columns: 1fr; }
       .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
@@ -499,7 +495,7 @@
   </header>
 
   <main id="main">
-    <!-- الواجهة الرئيسية المستوحاة من الصورة المرجعية -->
+    <!-- الواجهة الرئيسية -->
     <section class="hero" id="home" aria-labelledby="heroTitle">
       <img class="hero-bg" src="welcome.gif" alt="مدخل مدينة الشرقاط — موقع الشرقاط الثقافي الأول" width="1200" height="700" fetchpriority="high" decoding="async">
       <div class="hero-scrim" aria-hidden="true"></div>
@@ -508,7 +504,7 @@
         <span class="hero-tagline">من أرض تسكن الذاكرة · الشرقاط الثقافي الأول</span>
         <h1 class="hero-title" id="heroTitle">الشرقاط</h1>
         <p class="hero-lead">
-           جانب المؤلفات والمقالات والصور. والقرآن الكريم . والقنوات المرئية في مكان واحد.
+          جانب المؤلفات والمقالات والصور. والقرآن الكريم . والقنوات المرئية في مكان واحد.
         </p>
         <div class="hero-actions">
           <a class="btn-primary-gold" href="#library">اكتشف الأقسام ←</a>
@@ -563,6 +559,15 @@
         </div>
       </div>
     </section>
+
+    <!-- شعار الموقع Website.gif -->
+    <div class="inter-banner" aria-label="شعار الموقع">
+      <div class="container">
+        <figure class="inter-logo">
+          <img src="Website.gif" alt="لا إله إلا الله محمد رسول الله — موقع الشرقاط الثقافي الأول" width="1236" height="1545" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
 
     <!-- الأقسام الثقافية مع البحث -->
     <section class="section" id="library" aria-label="الأقسام الثقافية">
@@ -669,9 +674,33 @@
       </div>
     </section>
 
-    <!-- القصيدة ولوحات الشرقاط بدون تكديس عمودي مفرط -->
-    <section class="section" aria-label="الأدب ولوحات الشرقاط">
-      <div class="container lit-grid">
+    <!-- صورة الصلاة على النبي salat.gif -->
+    <div class="inter-banner" aria-label="الصلاة على النبي">
+      <div class="container">
+        <figure class="inter-logo">
+          <img src="salat.gif" alt="اللهم صل وسلم وبارك على نبينا محمد" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+
+    <!-- لوحة دجلة dijlah.png -->
+    <section class="section" id="dijlahSection" aria-label="لوحة دجلة — الشرقاط">
+      <div class="container">
+        <figure class="artwork-card">
+          <img src="dijlah.png" alt="لوحة قصيدة الشرقاط على ضفاف دجلة بقلم محمد علي أحمد الحطاب" width="1200" height="640" loading="lazy" decoding="async">
+          <figcaption class="sr-only">أَأَبْكِي عَلَى عَهْدٍ تَوَلَّى نَعِيمُهُ، زَمَانٌ بِهِ كَانَتْ نُفُوسٌ كَرِيمَةْ، وَيَبْقَى لَنَا فِي كُلِّ حِينٍ بَقِيَّةْ. وَأَنْدُبُ مَجْدًا كَانَ كَالشَّمْسِ ضَاحِيًا، تُحِبُّ الْعُلَا وَالْجُودَ وَالْفَضْلَ هَادِيًا، تُحْيِي بِذِكْرِ الطَّيِّبِ قَلْبًا وَرَاوِيًا. الشرقاط — محمد علي أحمد الحطاب.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- لوحة الشرقاط al-shirqat.png وقصيدة حنين الديار -->
+    <section class="section" aria-label="الشرقاط وقصيدة حنين الديار">
+      <div class="container">
+        <figure class="artwork-card" style="margin-bottom:26px">
+          <img src="al-shirqat.png" alt="الشرقاط — قصيدة وتوثيق بقلم محمد علي أحمد الحطاب" width="1200" height="760" loading="lazy" decoding="async">
+          <figcaption class="sr-only">يا موطنَ المجدِ يا فجرًا نَلُوذُ بِهِ، وَيا حكايةَ عزٍّ صاغَها الزمنُ. فيكِ الحضارةُ والأمجادُ راسخةٌ، وفي ثراكِ عبيرُ المجدِ والوطنِ. مهما ابتعدنا تبقى الرُّوحُ عائدةً، إليكِ يا موطنًا في القلبِ يَسْكُنُ. محمد علي أحمد الحطاب.</figcaption>
+        </figure>
+
         <div class="poem-box">
           <h2 class="poem-title">حَنِينُ الدِّيَار</h2>
           <div class="verse"><span>حَنَنْتُ إِلَى تِلْكَ الدِّيَارِ وَرَبْعِهَا</span><span>فَهَاجَتْ بِيَ الذِّكْرَى وَرُوحِي تُعَذَّبَا</span></div>
@@ -684,21 +713,36 @@
           <div class="verse"><span>تَظَلُّ رُسُومُ الدَّارِ فِي الْقَلْبِ مَنْزِلًا</span><span>يُضِيءُ طَرِيقَ الْعُمْرِ مَهْمَا تَغَرَّبَا</span></div>
           <div class="poem-sign">محمد علي أحمد الحطاب</div>
         </div>
-
-        <div class="panel">
-          <h2 class="section-title" style="margin-bottom:12px">لوحات وتوثيق</h2>
-          <div class="artwork-tabs" role="tablist" aria-label="اختر اللوحة">
-            <button class="tab-btn active" type="button" data-art="dijlah.png" data-alt="لوحة قصيدة الشرقاط على ضفاف دجلة بقلم محمد علي أحمد الحطاب" data-cap="الشرقاط على ضفاف دجلة — محمد علي أحمد الحطاب.">دجلة والشرقاط</button>
-            <button class="tab-btn" type="button" data-art="al-shirqat.png" data-alt="الشرقاط — قصيدة وتوثيق بقلم محمد علي أحمد الحطاب" data-cap="يا موطن المجد ويا فجرًا نلوذ به — محمد علي أحمد الحطاب.">موطن المجد</button>
-            <button class="tab-btn" type="button" data-art="baaja.png" data-alt="لوحة بعاجة بقلم محمد علي أحمد الحطاب" data-cap="تغيّرت تلك الديار وشاب من قهر الزمان بهاؤها — محمد علي أحمد الحطاب.">لوحة بعاجة</button>
-          </div>
-          <div class="artwork-stage">
-            <img id="artImg" src="dijlah.png" alt="لوحة قصيدة الشرقاط على ضفاف دجلة بقلم محمد علي أحمد الحطاب" loading="lazy" decoding="async">
-            <p class="artwork-caption" id="artCap">الشرقاط على ضفاف دجلة — محمد علي أحمد الحطاب.</p>
-          </div>
-        </div>
       </div>
     </section>
+
+    <!-- صورة الذكر zikr.gif -->
+    <div class="inter-banner" aria-label="ذكر الله">
+      <div class="container">
+        <figure class="inter-logo">
+          <img src="zikr.gif" alt="ألا بذكر الله تطمئن القلوب — سبحان الله والحمد لله ولا إله إلا الله والله أكبر" width="896" height="1200" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
+
+    <!-- لوحة بعاجة baaja.png -->
+    <section class="section" id="baajaSection" aria-label="لوحة بعاجة">
+      <div class="container">
+        <figure class="artwork-card">
+          <img src="baaja.png" alt="لوحة بعاجة: تغيّرت تلك الديار وشاب من قهر الزمان بهاؤها وجمالها" width="1200" height="640" loading="lazy" decoding="async">
+          <figcaption class="sr-only">تَغَيَّرَتْ تِلْكَ الدِّيَارُ، وَشَابَ مِنْ قَهْرِ الزَّمَانِ بَهَاؤُهَا وَجَمَالُهَا. فَنَظَرْتُ وَالأَحْزَانُ تَقْطَعُ مُهْجَتِي، فَصَرَخْتُ: أَنَّى هَكَذَا تَبَدَّلَ حَالُهَا؟ وَذَوَى بَهَاءُ الأَمْسِ فِي أَرْجَائِهَا، وَغَدَتْ مَعَالِمُهَا تُثِيرُ سُؤَالَهَا. وَكَأَنَّنِي أَمْشِي بِهَا مُتَحَسِّرًا، أَبْكِي الزَّمَانَ وَأَسْتَعِيدُ خَيَالَهَا. محمد علي أحمد الحطاب.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- صورة الصلوات الإبراهيمية ibrahimia.gif -->
+    <div class="inter-banner" aria-label="الصلوات الإبراهيمية">
+      <div class="container">
+        <figure class="inter-logo">
+          <img src="ibrahimia.gif" alt="الصلوات الإبراهيمية — اللهم صل على محمد وعلى آل محمد" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </div>
 
     <!-- إرسال كتاب ومشاركة الموقع -->
     <section class="section" aria-label="إرسال مؤلف ومشاركة الموقع">
@@ -708,14 +752,14 @@
           <p class="panel-sub">هل لديك كتاب أو رواية؟ أرسلها بصيغة PDF عبر البريد الإلكتروني لنراجعها وننشرها باسمك في صفحة المؤلفات.</p>
           <label class="pledge" for="pledgeBook">
             <input type="checkbox" id="pledgeBook">
-            <span><strong>تعهّد:</strong> أُقرّ بأنني مؤلف المحتوى الذي أرسله (كتاب، رواية، نص أو صور)  و مالك حقوقه كاملة، وأتحمّل المسؤولية القانونية عنه، وأوافق على نشره في الموقع باسمي.</span>
+            <span><strong>تعهّد:</strong> أُقرّ بأنني مؤلف المحتوى الذي أرسله (كتاب، رواية، نص أو صور) و مالك حقوقه كاملة، وأتحمّل المسؤولية القانونية عنه، وأوافق على نشره في الموقع باسمي.</span>
           </label>
           <a class="text-link" id="bookLink" href="sendbook.html">أرسل كتابك عبر البريد ←</a>
         </div>
 
         <div class="panel" id="shareSite">
           <h2>شارك الموقع مع أصدقائك</h2>
-          <p class="panel-sub">ساهم في نشر الموقع بمشاركته مع  اصدقائك.</p>
+          <p class="panel-sub">ساهم في نشر الموقع بمشاركته مع اصدقائك.</p>
           <div class="share-btns">
             <button class="text-link" id="siteShareBtn" type="button">↗ شارك الموقع</button>
             <button class="text-link" id="siteWa" type="button" hidden>واتساب</button>
@@ -869,18 +913,6 @@
     });
     $$("#navPills a").forEach(l => l.addEventListener("click", closeMenu));
     addEventListener("resize", () => { if (innerWidth > 780) closeMenu(); });
-
-    /* تبديل اللوحات التوثيقية */
-    $$(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        $$(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const img = $("#artImg");
-        img.src = btn.dataset.art;
-        img.alt = btn.dataset.alt;
-        setText("#artCap", btn.dataset.cap);
-      });
-    });
 
     /* القرآن الكريم */
     const surahSelect = $("#surahSelect");
@@ -1240,4 +1272,3 @@
   </script>
 </body>
 </html>
-
