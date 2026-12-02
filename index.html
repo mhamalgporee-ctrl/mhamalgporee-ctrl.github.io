@@ -97,6 +97,77 @@
       stroke-linejoin: round; vertical-align: -.18em;
     }
 
+    /* شكل مجسم الكتاب المستوحى من الصورة المرجعية */
+    .book-mockup {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 6px 14px 14px 6px;
+      overflow: hidden;
+      transform: perspective(900px) rotateY(-8deg) rotateX(2deg);
+      transform-style: preserve-3d;
+      box-shadow:
+        14px 18px 28px rgba(0, 0, 0, 0.65),
+        -3px 0 6px rgba(255, 255, 255, 0.08) inset,
+        0 10px 22px rgba(0, 0, 0, 0.5);
+      transition: transform .28s ease, box-shadow .28s ease;
+    }
+    .book-mockup:hover {
+      transform: perspective(900px) rotateY(-3deg) rotateX(1deg) translateY(-4px);
+      box-shadow:
+        18px 24px 34px rgba(0, 0, 0, 0.72),
+        -3px 0 8px rgba(255, 255, 255, 0.12) inset,
+        0 14px 26px rgba(0, 0, 0, 0.55);
+    }
+    .book-mockup img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* كعب الكتاب والعمق الجانبي والعلوي والسفلي */
+    .book-mockup::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.48) 0%,
+          rgba(255, 255, 255, 0.14) 5%,
+          rgba(0, 0, 0, 0.22) 10%,
+          transparent 18%,
+          rgba(255, 255, 255, 0.06) 85%,
+          rgba(0, 0, 0, 0.35) 100%
+        ),
+        linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.12) 0%,
+          transparent 8%,
+          transparent 90%,
+          rgba(0, 0, 0, 0.45) 100%
+        );
+      z-index: 2;
+    }
+    /* سماكة حواف الغلاف الصلب */
+    .book-mockup::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 10px;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.16),
+        rgba(0, 0, 0, 0.55)
+      );
+      pointer-events: none;
+      z-index: 3;
+    }
+
     /* الترويسة العلوية */
     .site-header {
       position: sticky; top: 0; z-index: 100;
@@ -241,9 +312,15 @@
     }
     .artwork-card {
       background: transparent; border: 0;
-      border-radius: 0; padding: 0; max-width: 960px; margin: 0 auto;
+      border-radius: 0; padding: 10px 0; max-width: 960px; margin: 0 auto;
     }
-    .artwork-card img { width: 100%; height: auto; border-radius: 12px; }
+    .artwork-card .book-mockup {
+      transform: perspective(1100px) rotateY(-4deg) rotateX(1.5deg);
+      border-radius: 8px 16px 16px 8px;
+    }
+    .artwork-card .book-mockup:hover {
+      transform: perspective(1100px) rotateY(-1deg) rotateX(0.5deg) translateY(-4px);
+    }
 
     /* القرآن وحديث اليوم بدون مربعات */
     .tools-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px 36px; }
@@ -312,14 +389,20 @@
     .text-link[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
 
     .covers-strip {
-      display: flex; gap: 14px; width: 100%; margin: 6px 0 8px;
-      padding-bottom: 10px; overflow-x: auto; scroll-snap-type: x proximity;
+      display: flex; gap: 22px; width: 100%; margin: 10px 0 12px;
+      padding: 10px 6px 24px; overflow-x: auto; scroll-snap-type: x proximity;
     }
-    .covers-strip a { position: relative; flex: 0 0 auto; scroll-snap-align: start; }
-    .covers-strip img { width: 108px; height: 156px; object-fit: cover; border-radius: 8px; }
+    .covers-strip a {
+      position: relative;
+      flex: 0 0 116px;
+      height: 166px;
+      scroll-snap-align: start;
+      display: block;
+    }
     .new-badge {
-      position: absolute; top: 6px; right: 6px; padding: 1px 7px; border-radius: 6px;
+      position: absolute; top: 8px; right: 8px; padding: 1px 7px; border-radius: 6px;
       background: var(--gold); color: #141210; font-size: .7rem; font-weight: 700;
+      z-index: 4; box-shadow: 0 2px 6px rgba(0,0,0,.45);
     }
     .swipe-hint { margin: 0 0 8px; color: var(--gold-bright); font-size: .8rem; font-weight: 700; }
     .no-results { display: none; padding: 18px 0; color: var(--gold-bright); }
@@ -404,9 +487,15 @@
     .modal-body { padding: 20px; }
     .mt { margin-top: 14px; }
     .video-frame { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 10px; background: #111; }
-    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .gallery-item { aspect-ratio: 1; padding: 0; overflow: hidden; border: 0; border-radius: 8px; background: #fff; }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; padding-block: 8px; }
+    .gallery-item {
+      aspect-ratio: 3 / 4;
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
     .lightbox-panel { position: relative; width: min(1040px, 100%); overflow: hidden; }
     .lightbox-image { width: 100%; max-height: 62dvh; object-fit: contain; background: #111316; }
     .about-layout { display: grid; grid-template-columns: 100px 1fr; gap: 18px; align-items: start; }
@@ -449,13 +538,14 @@
 
     @media (max-width: 520px) {
       .cards-grid { grid-template-columns: 1fr; }
-      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
       .about-layout { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .marquee span { animation: none; }
+      .book-mockup { transform: none; }
     }
   </style>
 
@@ -684,21 +774,25 @@
       </div>
     </div>
 
-    <!-- لوحة دجلة dijlah.png -->
+    <!-- لوحة دجلة dijlah.png على شكل كتاب -->
     <section class="section" id="dijlahSection" aria-label="لوحة دجلة — الشرقاط">
       <div class="container">
         <figure class="artwork-card">
-          <img src="dijlah.png" alt="لوحة قصيدة الشرقاط على ضفاف دجلة بقلم محمد علي أحمد الحطاب" width="1200" height="640" loading="lazy" decoding="async">
+          <div class="book-mockup">
+            <img src="dijlah.png" alt="لوحة قصيدة الشرقاط على ضفاف دجلة بقلم محمد علي أحمد الحطاب" width="1200" height="640" loading="lazy" decoding="async">
+          </div>
           <figcaption class="sr-only">أَأَبْكِي عَلَى عَهْدٍ تَوَلَّى نَعِيمُهُ، زَمَانٌ بِهِ كَانَتْ نُفُوسٌ كَرِيمَةْ، وَيَبْقَى لَنَا فِي كُلِّ حِينٍ بَقِيَّةْ. وَأَنْدُبُ مَجْدًا كَانَ كَالشَّمْسِ ضَاحِيًا، تُحِبُّ الْعُلَا وَالْجُودَ وَالْفَضْلَ هَادِيًا، تُحْيِي بِذِكْرِ الطَّيِّبِ قَلْبًا وَرَاوِيًا. الشرقاط — محمد علي أحمد الحطاب.</figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- لوحة الشرقاط al-shirqat.png وقصيدة حنين الديار -->
+    <!-- لوحة الشرقاط al-shirqat.png على شكل كتاب وقصيدة حنين الديار -->
     <section class="section" aria-label="الشرقاط وقصيدة حنين الديار">
       <div class="container">
-        <figure class="artwork-card" style="margin-bottom:26px">
-          <img src="al-shirqat.png" alt="الشرقاط — قصيدة وتوثيق بقلم محمد علي أحمد الحطاب" width="1200" height="760" loading="lazy" decoding="async">
+        <figure class="artwork-card" style="margin-bottom:28px">
+          <div class="book-mockup">
+            <img src="al-shirqat.png" alt="الشرقاط — قصيدة وتوثيق بقلم محمد علي أحمد الحطاب" width="1200" height="760" loading="lazy" decoding="async">
+          </div>
           <figcaption class="sr-only">يا موطنَ المجدِ يا فجرًا نَلُوذُ بِهِ، وَيا حكايةَ عزٍّ صاغَها الزمنُ. فيكِ الحضارةُ والأمجادُ راسخةٌ، وفي ثراكِ عبيرُ المجدِ والوطنِ. مهما ابتعدنا تبقى الرُّوحُ عائدةً، إليكِ يا موطنًا في القلبِ يَسْكُنُ. محمد علي أحمد الحطاب.</figcaption>
         </figure>
 
@@ -726,11 +820,13 @@
       </div>
     </div>
 
-    <!-- لوحة بعاجة baaja.png -->
+    <!-- لوحة بعاجة baaja.png على شكل كتاب -->
     <section class="section" id="baajaSection" aria-label="لوحة بعاجة">
       <div class="container">
         <figure class="artwork-card">
-          <img src="baaja.png" alt="لوحة بعاجة: تغيّرت تلك الديار وشاب من قهر الزمان بهاؤها وجمالها" width="1200" height="640" loading="lazy" decoding="async">
+          <div class="book-mockup">
+            <img src="baaja.png" alt="لوحة بعاجة: تغيّرت تلك الديار وشاب من قهر الزمان بهاؤها وجمالها" width="1200" height="640" loading="lazy" decoding="async">
+          </div>
           <figcaption class="sr-only">تَغَيَّرَتْ تِلْكَ الدِّيَارُ، وَشَابَ مِنْ قَهْرِ الزَّمَانِ بَهَاؤُهَا وَجَمَالُهَا. فَنَظَرْتُ وَالأَحْزَانُ تَقْطَعُ مُهْجَتِي، فَصَرَخْتُ: أَنَّى هَكَذَا تَبَدَّلَ حَالُهَا؟ وَذَوَى بَهَاءُ الأَمْسِ فِي أَرْجَائِهَا، وَغَدَتْ مَعَالِمُهَا تُثِيرُ سُؤَالَهَا. وَكَأَنَّنِي أَمْشِي بِهَا مُتَحَسِّرًا، أَبْكِي الزَّمَانَ وَأَسْتَعِيدُ خَيَالَهَا. محمد علي أحمد الحطاب.</figcaption>
         </figure>
       </div>
@@ -1061,6 +1157,17 @@
     const cleanName = n => n.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
     const isImage = f => /\.(jpe?g|png|webp|gif|avif)$/i.test(f.name);
 
+    function createBookMockup(src, alt, lazy = true) {
+      const wrap = document.createElement("div");
+      wrap.className = "book-mockup";
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = alt;
+      if (lazy) { img.loading = "lazy"; img.decoding = "async"; }
+      wrap.append(img);
+      return wrap;
+    }
+
     let curShare = null, pendingImg = null;
     const inFB = /FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(navigator.userAgent);
     $("#fbNote").hidden = !inFB;
@@ -1146,14 +1253,13 @@
           const name = cleanName(photo.name);
           const b = document.createElement("button");
           b.type = "button"; b.className = "gallery-item"; b.dataset.file = photo.name;
-          const img = document.createElement("img");
-          img.src = photo.download_url; img.alt = name; img.loading = "lazy"; img.decoding = "async";
-          b.append(img);
+          const book = createBookMockup(photo.download_url, name);
+          b.append(book);
           b.addEventListener("click", () => {
-            $("#lightboxImage").src = img.src;
+            $("#lightboxImage").src = photo.download_url;
             $("#lightboxImage").alt = name;
             setText("#lightboxTitle", name || "عرض الصورة");
-            setShare(img.src, name, photo.name);
+            setShare(photo.download_url, name, photo.name);
             openModal("lightboxModal");
           });
           frag.append(b);
@@ -1180,11 +1286,10 @@
           const name = cleanName(photo.name);
           const b = document.createElement("button");
           b.type = "button"; b.className = "gallery-item";
-          const img = document.createElement("img");
-          img.src = photo.download_url; img.alt = name; img.loading = "lazy"; img.decoding = "async";
-          b.append(img);
+          const book = createBookMockup(photo.download_url, name);
+          b.append(book);
           b.addEventListener("click", () => {
-            $("#lightboxImage").src = img.src;
+            $("#lightboxImage").src = photo.download_url;
             $("#lightboxImage").alt = name;
             setText("#lightboxTitle", name || "عرض الصورة");
             setShare(null);
@@ -1207,9 +1312,8 @@
           const name = cleanName(cover.name);
           const a = document.createElement("a");
           a.href = "book.html"; a.title = name;
-          const img = document.createElement("img");
-          img.src = cover.download_url; img.alt = name; img.loading = "lazy"; img.decoding = "async";
-          a.append(img);
+          const book = createBookMockup(cover.download_url, name);
+          a.append(book);
           if (idx === CONFIG.newCoverIndex) {
             const b = document.createElement("span");
             b.className = "new-badge"; b.textContent = "جديد";
