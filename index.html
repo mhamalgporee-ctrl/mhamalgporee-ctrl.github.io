@@ -166,7 +166,9 @@
     .hero-photo { position: relative; margin: 0 0 22px; overflow: hidden; }
     .hero-photo img {
       width: 100%;
-      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center;
       transform: translateY(var(--py, 0px));
       will-change: transform;
     }
