@@ -27,35 +27,35 @@
 
   <style>
     :root {
-      --brown: #1b1917;
-      --mid: #3a342e;
-      --soft: #f4efe8;
-      --ivory: #fcf8f2;
-      --gold: #c4a35a;
-      --gold-l: #e2cb92;
-      --line: #e6d6bd;
-      --page: #141312;
-      --bar: #11100f;
-      --container: 1200px;
+      --bg: #111316;
+      --bg-elev: #171a1f;
+      --surface: rgba(255, 255, 255, 0.06);
+      --surface-hover: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.14);
+      --gold: #d9b15f;
+      --gold-bright: #ebd08d;
+      --ink: #f5f2eb;
+      --muted: #cfc8ba;
+      --paper: #fcf8f2;
+      --ink-dark: #1b1917;
+      --line-dark: #e6d6bd;
+      --container: 1180px;
       --font-head: 'Amiri', 'Noto Naskh Arabic', Georgia, serif;
+      --font-display: 'Aref Ruqaa', 'Amiri', serif;
       --font-body: 'IBM Plex Sans Arabic', 'Noto Sans Arabic', Tahoma, Arial, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 
-    /* خلفية عالمية هادئة عالية الدقة بدون تشويش */
     body {
       margin: 0;
       min-height: 100dvh;
-      background-color: var(--page);
-      background-image:
-        radial-gradient(1200px 620px at 50% -60px, rgba(196, 163, 90, 0.11), transparent 70%),
-        radial-gradient(900px 540px at 85% 38%, rgba(120, 102, 74, 0.07), transparent 72%),
-        linear-gradient(180deg, #171513 0%, #141312 45%, #100f0e 100%);
-      background-attachment: fixed;
-      color: var(--soft);
-      font: 16px/1.95 var(--font-body);
+      background:
+        radial-gradient(1100px 520px at 50% -80px, rgba(217, 177, 95, 0.12), transparent 70%),
+        linear-gradient(180deg, #13161a 0%, #101215 55%, #0c0e11 100%);
+      color: var(--ink);
+      font: 16px/1.9 var(--font-body);
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
@@ -65,460 +65,400 @@
     a { color: inherit; text-decoration: none; }
     button, input, select { font: inherit; }
     button { cursor: pointer; }
-    :focus-visible { outline: 2px solid var(--gold-l); outline-offset: 3px; }
-    ::selection { background: var(--gold-l); color: #111; }
+    :focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+    ::selection { background: var(--gold); color: #111; }
     [hidden] { display: none !important; }
 
     .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
+      position: absolute; width: 1px; height: 1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap;
     }
 
     .skip-link {
-      position: fixed;
-      z-index: 10000;
-      top: 10px;
-      right: 10px;
-      padding: 8px 16px;
-      background: #fff;
-      color: #000;
-      transform: translateY(-150%);
+      position: fixed; z-index: 10000; top: 10px; right: 10px;
+      padding: 8px 16px; background: #fff; color: #000; transform: translateY(-160%);
     }
     .skip-link:focus { transform: none; }
 
-    .container { width: min(var(--container), calc(100% - 48px)); margin-inline: auto; }
+    .container { width: min(var(--container), calc(100% - 36px)); margin-inline: auto; }
     .section { padding-block: 44px; }
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 22px;
+    }
+    .section-title {
+      margin: 0; font-family: var(--font-head); font-size: clamp(1.5rem, 2.8vw, 2rem);
+      color: #fff; font-weight: 700;
+    }
 
     .ico {
-      width: 1.15em;
-      height: 1.15em;
-      flex: 0 0 auto;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      vertical-align: -.18em;
+      width: 1.15em; height: 1.15em; flex: 0 0 auto; fill: none;
+      stroke: currentColor; stroke-width: 1.8; stroke-linecap: round;
+      stroke-linejoin: round; vertical-align: -.18em;
     }
 
-    /* ترحيب نصي خالص بدون صندوق */
-    .smart-welcome {
-      margin-bottom: 10px;
-      font-family: var(--font-head);
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--gold-l);
-      animation: fadeInDown .8s ease both;
-    }
-
-    @keyframes fadeInDown {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: none; }
-    }
-
-    /* الترويسة */
+    /* الترويسة العلوية النظيفة */
     .site-header {
-      position: sticky;
-      z-index: 100;
-      top: 0;
-      background: rgba(17, 16, 15, 0.92);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid rgba(196, 163, 90, 0.25);
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(16, 18, 21, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
     }
-
-    .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 70px; position: relative; }
-    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
-    .brand-mark { width: 46px; height: 46px; overflow: hidden; flex: 0 0 46px; }
-    .brand-mark img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-copy { line-height: 1.45; }
-    .brand-title { display: block; color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 1.25rem; }
-    .brand-subtitle { display: block; color: var(--gold-l); font-size: .76rem; }
-
-    .nav-links { display: flex; align-items: center; gap: 22px; }
-    .nav-links a {
-      position: relative;
-      padding-block: 6px;
-      color: var(--soft);
-      font-size: .9rem;
-      font-weight: 500;
-      white-space: nowrap;
-      transition: color .2s;
+    .nav-wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; min-height: 66px; position: relative;
     }
-    .nav-links a:hover { color: var(--gold-l); }
-    .nav-links a.accent { color: var(--gold-l); font-weight: 700; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1.5px solid var(--gold); display: grid; place-items: center;
+      font-family: var(--font-display); font-size: 1.25rem; color: var(--gold-bright);
+      background: rgba(217, 177, 95, 0.08);
+    }
+    .brand-name { font-family: var(--font-head); font-size: 1.2rem; font-weight: 700; color: #fff; }
+
+    /* شريط التنقل بأزرار كبسولية متناسقة */
+    .nav-pills {
+      display: flex; align-items: center; gap: 8px;
+      overflow-x: auto; scrollbar-width: none; padding-block: 4px;
+    }
+    .nav-pills::-webkit-scrollbar { display: none; }
+    .pill {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 7px 15px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--ink); font-size: .88rem; font-weight: 500;
+      white-space: nowrap; transition: .2s ease;
+    }
+    .pill:hover {
+      background: var(--surface-hover); border-color: rgba(217, 177, 95, 0.5);
+      color: var(--gold-bright);
+    }
+    .pill-gold {
+      background: var(--gold); border-color: var(--gold);
+      color: #161411; font-weight: 700;
+    }
+    .pill-gold:hover { background: var(--gold-bright); border-color: var(--gold-bright); color: #111; }
 
     .menu-toggle {
-      display: none;
-      width: 42px;
-      height: 42px;
-      border: 0;
-      background: transparent;
-      color: #fff;
-    }
-    .menu-toggle .ico { width: 22px; height: 22px; }
-
-    /* الواجهة الرئيسية */
-    .hero { padding-block: 26px 12px; }
-    .hero-photo { position: relative; margin: 0 0 22px; overflow: hidden; }
-    .hero-photo img {
-      width: 100%;
-      height: auto;
-      transform: translateY(var(--py, 0px));
-      will-change: transform;
+      display: none; width: 40px; height: 40px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); color: #fff;
     }
 
-    .hero-grid { padding: 12px 0; }
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-      color: var(--gold-l);
-      font-size: .88rem;
-      font-weight: 500;
+    /* الواجهة الرئيسية الكاملة الإطار بروح الصورة المرجعية */
+    .hero {
+      position: relative;
+      min-height: min(82dvh, 720px);
+      display: grid; align-items: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
     }
+    .hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      filter: brightness(0.62) contrast(1.05);
+      transform: scale(1.02);
+    }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(12, 14, 17, 0.52) 0%, rgba(12, 14, 17, 0.25) 45%, rgba(12, 14, 17, 0.88) 100%),
+        linear-gradient(90deg, rgba(12, 14, 17, 0.25) 0%, rgba(12, 14, 17, 0.72) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 700px; padding-block: 48px;
+    }
+    .hero-tagline {
+      display: inline-block; margin-bottom: 10px;
+      color: var(--gold-bright); font-size: .95rem; font-weight: 500;
+      letter-spacing: .2px;
+    }
+    .hero-title {
+      margin: 0 0 12px;
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 7vw, 4.4rem);
+      line-height: 1.25; color: #fff; font-weight: 700;
+    }
+    .hero-lead {
+      margin: 0 0 24px; max-width: 54ch;
+      color: var(--ink); font-size: 1rem; line-height: 1.85;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn-primary-gold {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 22px; border-radius: 12px;
+      background: var(--gold); color: #151310; font-weight: 700; font-size: .95rem;
+      border: 0; transition: .2s ease;
+    }
+    .btn-primary-gold:hover { background: var(--gold-bright); transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 20px; border-radius: 12px;
+      background: rgba(17, 19, 22, 0.65); color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28); font-weight: 500; font-size: .95rem;
+      backdrop-filter: blur(6px); transition: .2s ease;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold-bright); }
 
-    .hero h1 {
-      margin: 0 0 10px;
-      color: #fff;
-      font-family: var(--font-head);
-      font-size: clamp(2.3rem, 5.2vw, 3.8rem);
-      line-height: 1.25;
-      font-weight: 700;
+    .hero-quote-strip {
+      position: relative; z-index: 2;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(12, 14, 17, 0.72);
+      backdrop-filter: blur(8px);
+      padding-block: 14px;
     }
+    .hero-quote-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; font-size: .9rem;
+    }
+    .hero-quote-main { color: var(--gold-bright); font-family: var(--font-head); font-size: 1.08rem; font-weight: 700; }
+    .hero-quote-sub { color: var(--muted); font-size: .85rem; }
 
-    .hero-accent { display: block; color: var(--gold-l); }
-    .hero-byline { margin: 0 0 16px; max-width: 40em; font-size: 1rem; color: var(--soft); }
-
-    .btn-about {
-      padding: 4px 0;
-      gap: 6px;
-      font-size: .92rem;
-      font-weight: 600;
-      color: var(--gold-l);
-      background: transparent;
-      border: 0;
-      text-decoration: underline;
-      text-underline-offset: 5px;
+    /* شريط الأذكار الهادئ */
+    .ticker {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+      padding-block: 9px; overflow: hidden;
     }
-    .btn-about:hover { color: #fff; }
-    .hero-copy { animation: heroIn .75s ease both; }
-    @keyframes heroIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: none; }
-    }
-
-    /* فاصل خطي ناعم بدون مربعات */
-    .divider {
-      width: min(var(--container), calc(100% - 48px));
-      height: 1px;
-      margin: 24px auto;
-      background: linear-gradient(to left, transparent, rgba(196, 163, 90, 0.35), transparent);
-    }
-
-    /* أزرار نصية وروابط بدون مربعات */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 0;
-      border: 0;
-      background: transparent;
-      color: var(--gold-l);
-      font-size: .95rem;
-      font-weight: 700;
-      line-height: 1.5;
-      text-decoration: underline;
-      text-decoration-color: rgba(196, 163, 90, 0.55);
-      text-underline-offset: 5px;
-      transition: color .2s, text-decoration-color .2s;
-    }
-    .btn:hover { color: #fff; text-decoration-color: #fff; }
-    .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
-    .btn span[aria-hidden] { display: inline-block; transition: transform .2s; }
-    .btn:hover span[aria-hidden] { transform: translateX(-4px); }
-
-    /* القسم اليومي */
-    .daily-card { padding: 12px 0; }
-    .daily-card h2 {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 6px;
-      color: #fff;
-      font-family: var(--font-head);
-      font-size: 1.85rem;
-    }
-    .daily-card h2 .ico { color: var(--gold-l); }
-    .daily-date { margin: 0 0 12px; color: var(--gold-l); font-size: .88rem; }
-    .daily-frame {
-      display: none;
-      width: 100%;
-      height: 540px;
-      margin-top: 16px;
-      border: 0;
-      background: #fff;
-    }
-
-    /* شريط الأذكار */
-    .ticker { overflow: hidden; padding-block: 10px; }
-    .ticker-inner { min-height: 36px; line-height: 36px; font-family: var(--font-head); font-size: 1.15rem; font-weight: 700; }
     .marquee { overflow: hidden; direction: ltr; white-space: nowrap; }
-    .marquee span { display: inline-block; direction: rtl; animation: marquee 28s linear infinite; color: var(--gold-l); }
+    .marquee span {
+      display: inline-block; direction: rtl;
+      font-family: var(--font-head); font-size: 1.05rem; color: var(--gold-bright);
+      animation: marquee 30s linear infinite;
+    }
     .marquee:hover span { animation-play-state: paused; }
     @keyframes marquee {
       from { transform: translateX(-100%); }
       to { transform: translateX(100vw); }
     }
 
-    /* القرآن الكريم */
-    .quran-section { padding: 36px 0; }
-    .quran-card { max-width: 720px; }
-    .quran-card h2 {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 6px;
-      color: #fff;
-      font-size: 1.9rem;
-      font-family: var(--font-head);
+    /* الأدوات السريعة: القرآن + حديث اليوم في شبكة متوازنة */
+    .tools-grid {
+      display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px;
     }
-    .quran-card h2 .ico { color: var(--gold-l); }
-    .quran-subtitle { color: var(--gold-l); font-size: .94rem; margin: 0 0 14px; }
-    .quran-row { max-width: 420px; margin-bottom: 12px; }
+    .panel {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+    }
+    .panel h2 {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin: 0 0 6px; font-family: var(--font-head); font-size: 1.45rem; color: #fff;
+    }
+    .panel h2 .ico { color: var(--gold); }
+    .panel-sub { margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
     .quran-select {
-      width: 100%;
-      padding: 8px 4px;
-      border: 0;
-      border-bottom: 1px solid rgba(196, 163, 90, 0.55);
-      background: transparent;
-      color: var(--soft);
-      font-size: .96rem;
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink);
     }
-    .quran-select:focus { outline: none; border-bottom-color: var(--gold-l); }
-    .quran-select option { background: var(--brown); color: var(--soft); }
-    .quran-audio-wrap { margin-top: 10px; display: none; }
+    .quran-select option { background: var(--bg-elev); color: var(--ink); }
+    .quran-audio-wrap { margin-top: 12px; display: none; }
     .quran-audio-wrap.active { display: block; }
-    .quran-audio-wrap audio { width: 100%; height: 40px; }
-    .quran-now-playing { color: var(--gold-l); font-size: .92rem; margin-bottom: 8px; font-weight: 700; }
+    .quran-now-playing { color: var(--gold-bright); font-size: .9rem; font-weight: 700; margin-bottom: 8px; }
+    .quran-audio-wrap audio { width: 100%; height: 38px; }
 
-    /* الأقسام */
-    .section-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; margin-bottom: 24px; }
-
-    /* بطاقة القصيدة كنص حر بدون مربع */
-    .poem-card { max-width: 760px; margin: 14px 0 34px; padding: 12px 0; }
-    .poem-card-title { display: block; color: #fff; font-family: var(--font-head); font-size: 1.65rem; font-weight: 700; line-height: 1.4; margin-bottom: 8px; }
-    .verse {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px 28px;
-      padding: 8px 0;
-      font-family: var(--font-head);
-      font-size: 1.15rem;
-      line-height: 1.9;
-      color: var(--gold-l);
+    .daily-date { margin: 0 0 12px; color: var(--gold-bright); font-size: .86rem; }
+    .daily-frame {
+      display: none; width: 100%; height: 340px; margin-top: 14px;
+      border-radius: 10px; border: 1px solid var(--border); background: #fff;
     }
+
+    /* البحث والأقسام الثقافية */
+    .search-box {
+      display: flex; align-items: center; gap: 10px;
+      width: min(360px, 100%); padding: 8px 14px;
+      border-radius: 999px; background: var(--bg-elev); border: 1px solid var(--border);
+    }
+    .search-box .ico { color: var(--gold); }
+    .search-box input {
+      width: 100%; border: 0; outline: none; background: transparent;
+      color: #fff; font-size: .92rem;
+    }
+    .search-box input::placeholder { color: var(--muted); }
+    .search-status { min-height: 20px; margin: 0 0 14px; color: var(--gold-bright); font-size: .85rem; }
+
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+    }
+    .card {
+      display: flex; flex-direction: column; align-items: flex-start;
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px; transition: .2s ease;
+    }
+    .card:hover { border-color: rgba(217, 177, 95, 0.45); transform: translateY(-2px); }
+    .card-featured { grid-column: 1 / -1; }
+    .card-ico { color: var(--gold); margin-bottom: 10px; }
+    .card-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+    .card h3 { margin: 0 0 6px; font-family: var(--font-head); font-size: 1.35rem; color: #fff; }
+    .card p { margin: 0 0 14px; color: var(--muted); font-size: .9rem; line-height: 1.8; }
+
+    .text-link {
+      margin-top: auto; display: inline-flex; align-items: center; gap: 6px;
+      border: 0; background: transparent; padding: 0;
+      color: var(--gold-bright); font-weight: 700; font-size: .9rem;
+    }
+    .text-link:hover { color: #fff; }
+    .text-link[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+
+    .covers-strip {
+      display: flex; gap: 14px; width: 100%; margin: 6px 0 8px;
+      padding-bottom: 10px; overflow-x: auto; scroll-snap-type: x proximity;
+    }
+    .covers-strip a { position: relative; flex: 0 0 auto; scroll-snap-align: start; }
+    .covers-strip img { width: 108px; height: 156px; object-fit: cover; border-radius: 8px; }
+    .new-badge {
+      position: absolute; top: 6px; right: 6px; padding: 1px 7px; border-radius: 6px;
+      background: var(--gold); color: #141210; font-size: .7rem; font-weight: 700;
+    }
+    .swipe-hint { margin: 0 0 8px; color: var(--gold-bright); font-size: .8rem; font-weight: 700; }
+    .no-results { display: none; padding: 18px 0; color: var(--gold-bright); }
+
+    /* قسم الأدب والقصائد (أنيق ومختصر دون تكديس صور متتالية) */
+    .lit-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px; align-items: start; }
+    .poem-box {
+      background: var(--bg-elev); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+    }
+    .poem-title { margin: 0 0 12px; font-family: var(--font-head); font-size: 1.5rem; color: #fff; }
+    .verse {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px;
+      padding: 6px 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      font-family: var(--font-head); font-size: 1.08rem; color: var(--gold-bright);
+    }
+    .verse:last-of-type { border-bottom: 0; }
     .verse span:first-child { text-align: left; }
     .verse span:last-child { text-align: right; }
-    .poem-card-sign { margin-top: 12px; color: var(--soft); font-size: .9rem; font-weight: 500; }
+    .poem-sign { margin-top: 12px; color: var(--muted); font-size: .88rem; }
 
-    /* حقل البحث كخط سفلي فقط بدون مربع */
-    .search-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: min(380px, 100%);
-      padding: 6px 4px;
-      border-bottom: 1px solid rgba(196, 163, 90, 0.55);
+    .artwork-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .tab-btn {
+      padding: 6px 13px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink); font-size: .84rem;
     }
-    .search-box .ico { color: var(--gold-l); }
-    .search-box input {
-      width: 100%;
-      min-width: 0;
-      border: 0;
-      outline: none;
-      background: transparent;
-      color: #fff;
-      font-size: .94rem;
+    .tab-btn.active { background: var(--gold); border-color: var(--gold); color: #141210; font-weight: 700; }
+    .artwork-stage img {
+      width: 100%; border-radius: 12px; border: 1px solid var(--border);
+      max-height: 360px; object-fit: cover;
     }
-    .search-box input::placeholder { color: #cbbd9f; }
-    .search-status { min-height: 22px; margin: 0 0 12px; color: var(--gold-l); font-size: .86rem; }
+    .artwork-caption { margin: 10px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.75; }
 
-    .content-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 32px; }
-    .content-card { display: flex; flex-direction: column; align-items: flex-start; padding-bottom: 12px; }
-    .card-books { grid-column: 1 / -1; }
-    .card-books h3 { font-size: 1.65rem; }
-    .card-top { margin-bottom: 8px; color: var(--gold-l); }
-    .icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-
-    .content-card h3, .media-card h3 { margin: 0 0 6px; color: #fff; font-family: var(--font-head); font-size: 1.4rem; line-height: 1.5; }
-    .content-card p, .media-card p { margin: 0 0 12px; color: #e6dac4; font-size: .92rem; line-height: 1.9; }
-
-    .covers-strip { display: flex; gap: 18px; margin: 6px 0 8px; padding: 6px 0 12px; overflow-x: auto; scroll-snap-type: x proximity; }
-    .covers-strip a { position: relative; flex: 0 0 auto; scroll-snap-align: start; }
-    .new-badge {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      padding: 1px 7px;
-      background: var(--gold-l);
-      color: #1b1611;
-      font-size: .72rem;
-      font-weight: 700;
-      line-height: 1.5;
-      pointer-events: none;
+    /* إرسال كتاب ومشاركة الموقع */
+    .bottom-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; }
+    .pledge {
+      display: flex; gap: 10px; align-items: flex-start;
+      margin: 0 0 14px; font-size: .88rem; color: var(--muted); cursor: pointer;
     }
-    .covers-strip img { width: 116px; height: 168px; object-fit: cover; transition: transform .25s; }
-    .covers-strip a:hover img { transform: translateY(-4px); }
-    .content-card .swipe-hint { margin: 0 0 8px; color: var(--gold-l); font-size: .82rem; font-weight: 700; }
-    .no-results { display: none; padding: 20px 0; color: var(--gold-l); }
-
-    /* اللوحات والشعارات بدون إطارات */
-    .poem-frame { max-width: 940px; margin: 0 auto 28px; }
-    .poem-frame img { width: 100%; height: auto; }
-    .poem-frame figure { margin: 0; }
-    .site-logo { max-width: 460px; margin: 0 auto 30px; }
-    .site-logo img {
-      width: 100%;
-      height: auto;
-      -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 55%, transparent 100%);
-      mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 55%, transparent 100%);
-    }
-
-    /* إرسال كتاب ومشاركة الموقع ككتلة نصية مفتوحة بدون مربع */
-    .media-card { display: flex; flex-direction: column; align-items: flex-start; padding: 14px 0; }
-    .media-card h3 { margin: 6px 0 6px; font-size: 1.65rem; }
-    .media-card p { max-width: 580px; }
-    .pledge { display: flex; gap: 10px; align-items: flex-start; max-width: 580px; margin: 0 0 14px; font-size: .9rem; line-height: 1.8; cursor: pointer; }
-    .pledge input { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 5px; accent-color: var(--gold); }
-
-    .pic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 24px; }
-    .share-site { margin-top: 28px; padding: 12px 0; }
-    .share-site h3 { margin: 0 0 6px; color: #fff; font-family: var(--font-head); font-size: 1.55rem; }
-    .share-site p { margin: 0 0 12px; color: #e6dac4; font-size: .94rem; }
-    .share-site-btns { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+    .pledge input { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 4px; accent-color: var(--gold); }
+    .share-btns { display: flex; flex-wrap: wrap; gap: 14px; }
 
     /* التذييل */
-    .site-footer { padding: 30px 0; background: var(--bar); border-top: 1px solid rgba(196, 163, 90, 0.25); }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
-    .footer-brand { color: #fff; font-family: var(--font-head); font-weight: 700; font-size: 1.35rem; }
-    .footer-note { margin: 4px 0 0; font-size: .84rem; color: var(--gold-l); }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .92rem; }
-    .footer-links a { display: inline-flex; align-items: center; min-height: 40px; }
-    .footer-links a:hover { color: var(--gold-l); }
+    .site-footer {
+      border-top: 1px solid var(--border); background: #0c0e11; padding-block: 26px;
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-brand { font-family: var(--font-head); font-size: 1.25rem; font-weight: 700; color: #fff; }
+    .footer-note { margin: 4px 0 0; color: var(--muted); font-size: .84rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 10px 20px; font-size: .9rem; }
+    .footer-links a:hover { color: var(--gold-bright); }
 
     .back-to-top {
-      position: fixed;
-      z-index: 80;
-      left: 20px;
-      bottom: 20px;
-      display: grid;
-      place-items: center;
-      width: 40px;
-      height: 40px;
-      border: 0;
-      background: transparent;
-      color: var(--gold-l);
-      opacity: 0;
-      visibility: hidden;
-      transition: .2s;
+      position: fixed; z-index: 80; left: 18px; bottom: 18px;
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--bg-elev);
+      color: var(--gold-bright); display: grid; place-items: center;
+      opacity: 0; visibility: hidden; transition: .2s;
     }
     .back-to-top.visible { opacity: 1; visibility: visible; }
 
-    /* النوافذ المنبثقة */
-    .modal { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 18px; background: rgba(12, 11, 10, .82); }
-    .modal-panel { width: min(760px, 100%); max-height: min(88dvh, 900px); overflow: auto; background: var(--ivory); color: var(--brown); }
-    .modal-full { padding: 0; place-items: stretch; background: var(--ivory); }
-    .modal-full .modal-panel { width: 100%; max-width: none; height: 100dvh; max-height: none; }
-    .modal-head { position: sticky; z-index: 2; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 20px; background: var(--ivory); border-bottom: 1px solid var(--line); }
-    .modal-head h2 { margin: 0; font-family: var(--font-head); font-size: 1.45rem; }
-    .modal-close { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; border: 0; background: none; color: var(--brown); }
-    .modal-body { padding: 20px; }
-    .modal-status { font-size: .9rem; }
-    .mt { margin-top: 14px; }
-    .video-frame { width: 100%; aspect-ratio: 16/9; border: 0; background: var(--brown); }
-    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-    .gallery-item { aspect-ratio: 1; padding: 0; overflow: hidden; border: 0; background: #fff; }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
-    .gallery-item:hover img { transform: scale(1.05); }
-    .lightbox-panel { position: relative; width: min(1100px, 100%); overflow: hidden; }
-    .lightbox-image { display: block; width: 100%; max-height: 62dvh; object-fit: contain; background: #141312; }
-    .about-layout { display: grid; grid-template-columns: 105px 1fr; align-items: start; gap: 20px; }
-    .about-avatar { width: 105px; height: 105px; object-fit: cover; }
-    .about-layout h3 { margin: 0 0 6px; font-family: var(--font-head); font-size: 1.3rem; }
-
     .toast {
-      position: fixed;
-      z-index: 2000;
-      right: 50%;
-      bottom: 22px;
-      max-width: calc(100% - 32px);
-      padding: 10px 18px;
-      background: var(--brown);
-      color: var(--gold-l);
-      font-size: .9rem;
-      text-align: center;
-      transform: translate(50%, 20px);
-      opacity: 0;
-      visibility: hidden;
-      transition: .25s;
+      position: fixed; z-index: 2000; right: 50%; bottom: 20px;
+      max-width: calc(100% - 32px); padding: 10px 18px; border-radius: 10px;
+      background: #1f2329; color: var(--gold-bright); border: 1px solid var(--border);
+      font-size: .88rem; text-align: center; transform: translate(50%, 16px);
+      opacity: 0; visibility: hidden; transition: .25s;
     }
     .toast.visible { transform: translate(50%, 0); opacity: 1; visibility: visible; }
 
-    .share-bar { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; padding: 12px; background: var(--ivory); border-top: 1px solid var(--line); }
-    .share-bar .btn { color: var(--brown); }
-    .share-bar .btn:hover { color: #000; }
-    .fb-note { margin: 12px 0; padding: 10px 0; font-size: .9rem; line-height: 1.9; }
-    .img-menu { position: absolute; z-index: 5; left: 50%; top: 38%; transform: translate(-50%, -50%); display: flex; flex-direction: column; gap: 8px; padding: 14px 18px; background: var(--brown); }
-    .share-hint { margin: 0; padding: 0 12px 12px; text-align: center; font-size: .84rem; line-height: 1.7; color: var(--mid); background: var(--ivory); }
+    /* النوافذ المنبثقة */
+    .modal {
+      position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center;
+      padding: 16px; background: rgba(8, 10, 13, 0.82);
+    }
+    .modal-panel {
+      width: min(760px, 100%); max-height: min(88dvh, 900px); overflow: auto;
+      border-radius: 16px; background: var(--paper); color: var(--ink-dark);
+    }
+    .modal-full { padding: 0; place-items: stretch; }
+    .modal-full .modal-panel { width: 100%; max-width: none; height: 100dvh; max-height: none; border-radius: 0; }
+    .modal-head {
+      position: sticky; top: 0; z-index: 2; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px; padding: 14px 20px;
+      background: var(--paper); border-bottom: 1px solid var(--line-dark);
+    }
+    .modal-head h2 { margin: 0; font-family: var(--font-head); font-size: 1.4rem; }
+    .modal-close {
+      width: 40px; height: 40px; border: 0; background: transparent;
+      color: var(--ink-dark); display: grid; place-items: center;
+    }
+    .modal-body { padding: 20px; }
+    .mt { margin-top: 14px; }
+    .video-frame { width: 100%; aspect-ratio: 16/9; border: 0; border-radius: 10px; background: #111; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .gallery-item { aspect-ratio: 1; padding: 0; overflow: hidden; border: 0; border-radius: 8px; background: #fff; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+    .lightbox-panel { position: relative; width: min(1040px, 100%); overflow: hidden; }
+    .lightbox-image { width: 100%; max-height: 62dvh; object-fit: contain; background: #111316; }
+    .about-layout { display: grid; grid-template-columns: 100px 1fr; gap: 18px; align-items: start; }
+    .about-avatar { width: 100px; height: 100px; border-radius: 12px; object-fit: cover; }
+    .share-bar {
+      display: flex; flex-wrap: wrap; gap: 14px; justify-content: center;
+      padding: 12px; background: var(--paper); border-top: 1px solid var(--line-dark);
+    }
+    .share-bar .text-link { color: var(--ink-dark); }
+    .fb-note { margin: 10px 0; font-size: .88rem; line-height: 1.8; }
+    .share-hint {
+      padding: 0 14px 14px; text-align: center; font-size: .84rem;
+      background: var(--paper); color: #4a433b;
+    }
+    .img-menu {
+      position: absolute; z-index: 5; left: 50%; top: 38%; transform: translate(-50%, -50%);
+      display: flex; flex-direction: column; gap: 8px; padding: 14px 18px;
+      border-radius: 12px; background: var(--ink-dark);
+    }
 
-    @media (max-width: 1050px) {
-      .nav-links { gap: 14px; }
-      .nav-links a { font-size: .84rem; }
-      .content-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 960px) {
+      .tools-grid, .lit-grid, .bottom-grid { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     @media (max-width: 780px) {
-      .container { width: min(100% - 28px, var(--container)); }
-      .section { padding-block: 32px; }
-      .nav-wrap { min-height: 64px; }
       .menu-toggle { display: grid; place-items: center; }
-      .nav-links {
-        position: absolute;
-        top: 100%;
-        right: 0;
-        left: 0;
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 2px;
-        padding: 10px 15px 16px;
-        background: var(--bar);
-        border-bottom: 1px solid rgba(196, 163, 90, 0.25);
+      .nav-pills {
+        position: absolute; top: 100%; right: 0; left: 0;
+        display: none; flex-direction: column; align-items: stretch;
+        padding: 12px 18px 16px; background: #121519;
+        border-bottom: 1px solid var(--border);
       }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 8px 4px; font-size: .95rem; }
-      .hero { padding-block: 14px 6px; }
-      .hero h1 { font-size: clamp(1.9rem, 8.2vw, 2.4rem); }
-      .hero-accent { display: inline; }
-      .verse { grid-template-columns: 1fr; gap: 0; padding: 6px 0; font-size: 1.18rem; }
+      .nav-pills.open { display: flex; }
+      .pill { justify-content: flex-start; border-radius: 10px; }
+      .hero { min-height: 74dvh; }
+      .verse { grid-template-columns: 1fr; gap: 2px; }
       .verse span:first-child, .verse span:last-child { text-align: right; }
     }
 
-    @media (max-width: 480px) {
-      .content-grid, .pic-grid { grid-template-columns: 1fr; gap: 26px; }
+    @media (max-width: 520px) {
+      .cards-grid { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .about-layout { grid-template-columns: 1fr; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .marquee span, .hero-copy, .smart-welcome { animation: none; transition: none; }
-      .hero-photo img { transform: none; }
+      .marquee span { animation: none; }
     }
   </style>
 
@@ -537,105 +477,98 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#home" aria-label="الشرقاط الثقافي الأول - الصفحة الرئيسية">
-        <span class="brand-mark"><img src="acon.jpg" alt="" width="46" height="46" onerror="this.style.display='none'"></span>
-        <span class="brand-copy">
-          <span class="brand-title">الشرقاط الثقافي الأول</span>
-          <span class="brand-subtitle">ذاكرة المكان · حكاية الإنسان</span>
-        </span>
+        <span class="brand-badge" aria-hidden="true">ش</span>
+        <span class="brand-name">الشرقاط</span>
       </a>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح قائمة التنقل" aria-expanded="false" aria-controls="navLinks">
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح قائمة التنقل" aria-expanded="false" aria-controls="navPills">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
-      <nav class="nav-links" id="navLinks" aria-label="القائمة الرئيسية">
-        <a href="#home">الرئيسية</a>
-        <a href="#library">الأقسام الثقافية</a>
-        <a class="accent" href="#" data-open="religiousModal">صور دينية</a>
-        <a class="accent" href="scholars.html">علماء الشرقاط</a>
-        <a href="tv.html">التلفزيون</a>
-        <a href="book.html">المؤلفات</a>
-        <a href="apps.html">التطبيقات</a>
+
+      <nav class="nav-pills" id="navPills" aria-label="القائمة الرئيسية">
+        <a class="pill" href="#home">الرئيسية</a>
+        <a class="pill" href="#library">الأقسام</a>
+        <a class="pill" href="#" data-open="religiousModal">الصور الدينية</a>
+        <a class="pill" href="scholars.html">علماء الشرقاط</a>
+        <a class="pill" href="tv.html">التلفزيون</a>
+        <a class="pill" href="book.html">المؤلفات</a>
+        <a class="pill" href="apps.html">التطبيقات</a>
+        <a class="pill pill-gold" href="#shareSite">شارك الموقع</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
+    <!-- الواجهة الرئيسية المستوحاة من الصورة المرجعية -->
     <section class="hero" id="home" aria-labelledby="heroTitle">
-      <div class="container">
-        <figure class="hero-photo">
-          <img id="heroPhoto" src="welcome.gif" alt="مدخل مدينة الشرقاط — موقع الشرقاط الثقافي الأول" width="1200" height="700" fetchpriority="high" decoding="async">
-        </figure>
+      <img class="hero-bg" src="welcome.gif" alt="مدخل مدينة الشرقاط — موقع الشرقاط الثقافي الأول" width="1200" height="700" fetchpriority="high" decoding="async">
+      <div class="hero-scrim" aria-hidden="true"></div>
 
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div class="smart-welcome"><span>أهلاً بك زائرنا الكريم</span></div>
-            <div class="hero-kicker">من الشرقاط، حيث تحيا الذاكرة</div>
-            <h1 id="heroTitle">الشرقاط <span class="hero-accent">الثقافي الأول</span></h1>
-            <p class="hero-byline">صور ومقالات وبثّ مباشر وقنوات رياضية في مكان واحد</p>
-            <button class="btn btn-about" type="button" data-open="aboutModal" aria-label="من نحن: تعرّف على الموقع وصاحبه">
-              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-              من نحن؟ اضغط هنا
-            </button>
-          </div>
+      <div class="container hero-content">
+        <span class="hero-tagline">من أرض تسكن الذاكرة · الشرقاط الثقافي الأول</span>
+        <h1 class="hero-title" id="heroTitle">الشرقاط</h1>
+        <p class="hero-lead">
+          هنا تعيش الصور حكاياتها، وتبقى الذكريات قريبة. مساحة تجمع تاريخ الشرقاط وتراثها وذاكرتها، إلى جانب المؤلفات والمقالات والقرآن الكريم والقنوات المرئية في مكان واحد.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary-gold" href="#library">اكتشف الأقسام ←</a>
+          <a class="btn-ghost" href="#" data-open="galleryModal">معرض الصور</a>
+          <button class="btn-ghost" type="button" data-open="aboutModal">عن الموقع</button>
+        </div>
+      </div>
+
+      <div class="hero-quote-strip">
+        <div class="container hero-quote-inner">
+          <span class="hero-quote-main">«الشرقاط ليست مكانًا فقط، بل حكاية وذاكرة وانتماء»</span>
+          <span class="hero-quote-sub">ذاكرة المكان · جمال التفاصيل · إشراف محمد علي أحمد الحطاب الجبوري</span>
         </div>
       </div>
     </section>
 
-    <div class="divider" aria-hidden="true"></div>
-
-    <section class="section" id="daily" aria-labelledby="dailyTitle" style="padding-bottom:10px">
-      <div class="container">
-        <div class="daily-card">
-          <h2 id="dailyTitle">
-            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2V5z"/><path d="M19 9h1a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2"/><path d="M8 9h7M8 13h7"/></svg>
-            كل يوم حديث
-          </h2>
-          <p class="daily-date" id="dailyDate"></p>
-          <a class="btn" id="dailyLink" href="daily.pdf" target="_blank" rel="noopener noreferrer">افتح ملف اليوم <span aria-hidden="true">←</span></a>
-          <iframe class="daily-frame" id="dailyFrame" title="ملف اليوم" loading="lazy"></iframe>
-        </div>
-      </div>
-    </section>
-
+    <!-- شريط الأذكار -->
     <div class="ticker" role="region" aria-label="ذكر ودعاء">
-      <div class="container ticker-inner">
-        <div class="marquee"><span>سبحان الله · الحمد لله · لا إله إلا الله · الله أكبر · الحمد لله حمدًا كثيرًا طيبًا مباركًا فيه حمدًا دائمًا أبدًا &nbsp;&nbsp;·&nbsp;&nbsp; اللهم صلِّ على محمد وعلى آل محمد &nbsp;&nbsp;·&nbsp;&nbsp; أستغفر الله · سبحان الله وبحمده · سبحان الله العظيم</span></div>
+      <div class="container">
+        <div class="marquee">
+          <span>سبحان الله · الحمد لله · لا إله إلا الله · الله أكبر · الحمد لله حمدًا كثيرًا طيبًا مباركًا فيه حمدًا دائمًا أبدًا &nbsp;&nbsp;·&nbsp;&nbsp; اللهم صلِّ على محمد وعلى آل محمد &nbsp;&nbsp;·&nbsp;&nbsp; أستغفر الله · سبحان الله وبحمده · سبحان الله العظيم</span>
+        </div>
       </div>
     </div>
 
-    <section class="quran-section" id="quran" aria-labelledby="quranTitle">
-      <div class="container">
-        <div class="quran-card">
-          <h2 id="quranTitle">
+    <!-- القرآن الكريم وحديث اليوم -->
+    <section class="section" aria-label="القرآن الكريم وحديث اليوم">
+      <div class="container tools-grid">
+        <div class="panel" id="quran">
+          <h2>
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>
             القرآن الكريم
           </h2>
-          <p class="quran-subtitle">استمع الى القرآن الكريم بصوت الشيخ عبد الباسط عبد الصمد رحمه الله</p>
-          <div class="quran-row">
-            <select id="surahSelect" class="quran-select" aria-label="اختر السورة">
-              <option value="">اختر السورة...</option>
-            </select>
-          </div>
+          <p class="panel-sub">استمع إلى القرآن الكريم بصوت الشيخ عبد الباسط عبد الصمد رحمه الله</p>
+          <select id="surahSelect" class="quran-select" aria-label="اختر السورة">
+            <option value="">اختر السورة...</option>
+          </select>
           <div class="quran-audio-wrap" id="quranAudioWrap">
             <div class="quran-now-playing" id="quranNowPlaying"></div>
             <audio id="quranAudio" controls preload="none"></audio>
           </div>
         </div>
+
+        <div class="panel" id="daily">
+          <h2>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2V5z"/><path d="M8 9h7M8 13h7"/></svg>
+            كل يوم حديث
+          </h2>
+          <p class="daily-date" id="dailyDate"></p>
+          <a class="text-link" id="dailyLink" href="daily.pdf" target="_blank" rel="noopener noreferrer">افتح ملف اليوم ←</a>
+          <iframe class="daily-frame" id="dailyFrame" title="ملف اليوم" loading="lazy"></iframe>
+        </div>
       </div>
     </section>
 
-    <section class="site-badge-section" aria-label="شعار الموقع">
-      <div class="container">
-        <figure class="site-logo">
-          <img src="Website.gif" alt="لا إله إلا الله محمد رسول الله — موقع الشرقاط الثقافي الأول" width="1236" height="1545" loading="lazy" decoding="async">
-        </figure>
-      </div>
-    </section>
-
-    <div class="divider" aria-hidden="true"></div>
-
+    <!-- الأقسام الثقافية مع البحث -->
     <section class="section" id="library" aria-label="الأقسام الثقافية">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-head">
+          <h2 class="section-title">الأقسام الثقافية</h2>
           <label class="search-box">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
             <input id="siteSearch" type="search" placeholder="ابحث في أقسام الموقع..." autocomplete="off" aria-label="ابحث في محتويات الموقع">
@@ -644,114 +577,103 @@
 
         <p class="search-status" id="searchStatus" aria-live="polite"></p>
 
-        <div class="content-grid" id="contentGrid">
-          <article class="content-card card-books" data-search="الكتب المؤلفات كتاب الرجل المرأة عشرة العمر بلاد الرافدين ديوان شعر قصائد book">
-            <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg></span></div>
+        <div class="cards-grid" id="contentGrid">
+          <article class="card card-featured" data-search="الكتب المؤلفات كتاب الرجل المرأة عشرة العمر بلاد الرافدين ديوان شعر قصائد book">
+            <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg></div>
             <h3>المكتبة والمؤلفات</h3>
             <div class="covers-strip" id="coversStrip" hidden></div>
             <p class="swipe-hint" id="swipeHint" hidden>← اسحب لمزيد من الكتب</p>
-            <p>تصفّح الكتب والدواوين والروايات.</p>
-            <a class="btn" href="book.html">تصفّح المؤلفات <span aria-hidden="true">←</span></a>
+            <p>تصفّح الكتب والدواوين والروايات والمؤلفات المنشورة.</p>
+            <a class="text-link" href="book.html">تصفّح المؤلفات ←</a>
           </article>
 
-          <article class="content-card" data-search="الشرقاط المدينة العراق تاريخ تراث shirqat">
-            <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span></div>
+          <article class="card" data-search="الشرقاط المدينة العراق تاريخ تراث shirqat">
+            <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
             <h3>الشرقاط</h3>
             <p>نبذة عن الشرقاط: تاريخها وملامحها وموروثها الثقافي والاجتماعي.</p>
-            <a class="btn" href="shirqat.html">اقرأ عن الشرقاط <span aria-hidden="true">←</span></a>
+            <a class="text-link" href="shirqat.html">اقرأ عن الشرقاط ←</a>
           </article>
 
-          <article class="content-card" data-search="علماء الشرقاط رحمهم الله ملا مرعي هايس الفقه الدين ulama scholars">
-            <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h12M6 10h12"/></svg></span></div>
+          <article class="card" data-search="علماء الشرقاط رحمهم الله ملا مرعي هايس الفقه الدين ulama scholars">
+            <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h12M6 10h12"/></svg></div>
             <h3>سيرة بعض علماء الدين في الشرقاط</h3>
-            <p>سِيَر عطرة وأعلام، وتوثيق لتاريخ علماء الشرقاط الأجلّاء رحمهم الله، وسنوافيكم بإذن الله بقصص وسِيَر أخرى.</p>
-            <a class="btn" href="scholars.html">تصفّح سِيَر العلماء <span aria-hidden="true">←</span></a>
+            <p>سِيَر عطرة وأعلام، وتوثيق لتاريخ علماء الشرقاط الأجلّاء رحمهم الله.</p>
+            <a class="text-link" href="scholars.html">تصفّح سِيَر العلماء ←</a>
           </article>
 
-          <article class="content-card" data-search="مقالات وبرامج مدونة ووردبريس wordpress تدوينات">
-            <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span></div>
+          <article class="card" data-search="مقالات وبرامج مدونة ووردبريس wordpress تدوينات">
+            <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></div>
             <h3>المقالات والمدونة</h3>
             <p>مقالات وتدوينات ثقافية جديدة على المدونة.</p>
-            <a class="btn" href="https://baramjak2.wordpress.com" target="_blank" rel="noopener noreferrer">زُر المدونة <span aria-hidden="true">←</span></a>
+            <a class="text-link" href="https://baramjak2.wordpress.com" target="_blank" rel="noopener noreferrer">زُر المدونة ←</a>
           </article>
 
-          <article class="content-card" data-search="الجد عقاب عگاب اوكاب okab الأجداد العائلة">
-            <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span></div>
+          <article class="card" data-search="الجد عقاب عگاب اوكاب okab الأجداد العائلة">
+            <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
             <h3>الجد عگاب رحمه الله</h3>
             <p>نافذة على الذاكرة العائلية وسيرة الأجداد، بما فيها من مواقف ودروس.</p>
-            <a class="btn" href="okab.html">اقرأ سيرة الجد <span aria-hidden="true">←</span></a>
+            <a class="text-link" href="okab.html">اقرأ سيرة الجد ←</a>
           </article>
 
-          <article class="content-card" data-search="الشيخ شلاش رحمه الله shelash قصة تاريخ سيرة">
-            <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.8.8 3 2.6 3 5.5"/></svg></span></div>
-            <h3>قصص رجال طيّبي الذكر من أهل السيرة</h3>
+          <article class="card" data-search="الشيخ شلاش رحمه الله shelash قصة تاريخ سيرة">
+            <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.8.8 3 2.6 3 5.5"/></svg></div>
+            <h3>قصص رجال طيّبي الذكر</h3>
             <p>حكايات وسِيَر محلية تستحق أن تبقى في الذاكرة وتتناقلها الأجيال.</p>
-            <a class="btn" href="shelash.html">اقرأ القصص <span aria-hidden="true">←</span></a>
+            <a class="text-link" href="shelash.html">اقرأ القصص ←</a>
           </article>
 
-          <article class="content-card" data-search="الأذكار والأدعية duaa">
-            <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span></div>
+          <article class="card" data-search="الأذكار والأدعية duaa">
+            <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div>
             <h3>الأذكار والأدعية</h3>
             <p>أذكار يومية وأدعية مأثورة.</p>
-            <a class="btn" href="duaa.html">افتح الأذكار <span aria-hidden="true">←</span></a>
+            <a class="text-link" href="duaa.html">افتح الأذكار ←</a>
           </article>
 
-          <article class="content-card" data-search="التلفزيون بث مباشر قناة فيديو يوتيوب رياضة افلام مسلسلات tv">
-            <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span></div>
+          <article class="card" data-search="التلفزيون بث مباشر قناة فيديو يوتيوب رياضة افلام مسلسلات tv">
+            <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
             <h3>شاهد القنوات الرياضية</h3>
             <p>تابع القنوات الرياضية والأفلام والمسلسلات والمحتوى المرئي.</p>
-            <a class="btn" href="tv.html">شاهد القنوات <span aria-hidden="true">←</span></a>
+            <a class="text-link" href="tv.html">شاهد القنوات ←</a>
           </article>
 
-          <article class="content-card" data-search="القناة المرئية فيديو يوتيوب youtube قناة الشرقاط الثقافي">
-            <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></div>
+          <article class="card" data-search="القناة المرئية فيديو يوتيوب youtube قناة الشرقاط الثقافي">
+            <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
             <h3>القناة المرئية</h3>
-            <p>شاهد الفيديوهات المنشورة على قناة الشرقاط الثقافي، وتابع المحتوى المرئي من مكان واحد.</p>
-            <button class="btn" type="button" data-open="videoModal">شاهد الفيديوهات <span aria-hidden="true">←</span></button>
+            <p>شاهد الفيديوهات المنشورة على قناة الشرقاط الثقافي من مكان واحد.</p>
+            <button class="text-link" type="button" data-open="videoModal">شاهد الفيديوهات ←</button>
           </article>
 
-          <article class="content-card" data-search="التطبيقات برامج الكمبيوتر الذكاء الاصطناعي apps">
-            <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></span></div>
+          <article class="card" data-search="التطبيقات برامج الكمبيوتر الذكاء الاصطناعي apps">
+            <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
             <h3>قسم التطبيقات</h3>
             <p>تصفّح التطبيقات وبرامج الكمبيوتر وأدوات الذكاء الاصطناعي.</p>
-            <a class="btn" href="apps.html">تصفّح التطبيقات <span aria-hidden="true">←</span></a>
+            <a class="text-link" href="apps.html">تصفّح التطبيقات ←</a>
           </article>
 
-          <figure class="site-logo" style="grid-column:1/-1;margin:0 auto 10px">
-            <img src="salat.gif" alt="اللهم صل وسلم وبارك على نبينا محمد" loading="lazy" decoding="async">
-          </figure>
+          <article class="card" data-search="صور دينية اسلامية خلفيات اذكار ادعية religious">
+            <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg></div>
+            <h3>صور دينية</h3>
+            <p>مجموعة من الصور والبطاقات الدينية والأذكار — حمّلها أو شاركها.</p>
+            <button class="text-link" type="button" data-open="religiousModal">افتح الصور الدينية ←</button>
+          </article>
+
+          <article class="card" data-search="معرض الصور صور فوتوغرافية gallery photos ذاكرة">
+            <div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></div>
+            <h3>معرض الصور</h3>
+            <p>صور ولقطات وتاريخ مصوَّر من مدينة الشرقاط.</p>
+            <button class="text-link" type="button" data-open="galleryModal">افتح المعرض ←</button>
+          </article>
         </div>
 
         <div class="no-results" id="noResults" role="status">لم نعثر على نتائج مطابقة. جرّب كلمات أخرى.</div>
       </div>
     </section>
 
-    <div class="divider" aria-hidden="true"></div>
-
-    <section class="section" id="dijlahSection" aria-label="لوحة دجلة — الشرقاط" style="padding-block:12px">
-      <div class="container">
-        <div class="poem-frame">
-          <figure>
-            <img src="dijlah.png" alt="لوحة قصيدة الشرقاط على ضفاف دجلة بقلم محمد علي أحمد الحطاب" width="1200" height="640" loading="lazy" decoding="async">
-            <figcaption class="sr-only">أَأَبْكِي عَلَى عَهْدٍ تَوَلَّى نَعِيمُهُ، زَمَانٌ بِهِ كَانَتْ نُفُوسٌ كَرِيمَةْ، وَيَبْقَى لَنَا فِي كُلِّ حِينٍ بَقِيَّةْ. وَأَنْدُبُ مَجْدًا كَانَ كَالشَّمْسِ ضَاحِيًا، تُحِبُّ الْعُلَا وَالْجُودَ وَالْفَضْلَ هَادِيًا، تُحْيِي بِذِكْرِ الطَّيِّبِ قَلْبًا وَرَاوِيًا. الشرقاط — محمد علي أحمد الحطاب.</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <div class="divider" aria-hidden="true"></div>
-
-    <section class="section">
-      <div class="container">
-        <div class="poem-frame">
-          <figure>
-            <img src="al-shirqat.png" alt="الشرقاط — قصيدة وتوثيق بقلم محمد علي أحمد الحطاب" width="1200" height="760" loading="lazy" decoding="async">
-            <figcaption class="sr-only">يا موطنَ المجدِ يا فجرًا نَلُوذُ بِهِ، وَيا حكايةَ عزٍّ صاغَها الزمنُ. فيكِ الحضارةُ والأمجادُ راسخةٌ، وفي ثراكِ عبيرُ المجدِ والوطنِ. مهما ابتعدنا تبقى الرُّوحُ عائدةً، إليكِ يا موطنًا في القلبِ يَسْكُنُ. محمد علي أحمد الحطاب.</figcaption>
-          </figure>
-        </div>
-
-        <div class="poem-card">
-          <span class="poem-card-title">حَنِينُ الدِّيَار</span>
+    <!-- القصيدة ولوحات الشرقاط بدون تكديس عمودي مفرط -->
+    <section class="section" aria-label="الأدب ولوحات الشرقاط">
+      <div class="container lit-grid">
+        <div class="poem-box">
+          <h2 class="poem-title">حَنِينُ الدِّيَار</h2>
           <div class="verse"><span>حَنَنْتُ إِلَى تِلْكَ الدِّيَارِ وَرَبْعِهَا</span><span>فَهَاجَتْ بِيَ الذِّكْرَى وَرُوحِي تُعَذَّبَا</span></div>
           <div class="verse"><span>مَرَابِعُ كَانَتْ لِلصِّبَا مَوْطِنَ الْهَوَى</span><span>وَمَرْعًى لِحُلْمٍ طَابَ فِيهِ وَأَخْصَبَا</span></div>
           <div class="verse"><span>تَمُرُّ بِيَ الْأَيَّامُ وَهْيَ شَوَاهِدٌ</span><span>عَلَى كُلِّ مَا خَلَّفْتُ فِيهَا مِنَ الْهَنَا</span></div>
@@ -760,59 +682,45 @@
           <div class="verse"><span>فَكَمْ قَدْ جَلَسْنَا فِي ظِلَالِ غُصُونِهَا</span><span>نُنَاجِي طُيُوفَ الْأَمْسِ صُبْحًا وَمَغْرِبَا</span></div>
           <div class="verse"><span>إِذَا هَبَّتِ الْأَنْسَامُ مِنْ نَحْوِ أَرْضِهَا</span><span>تَدَاعَى حَنِينِي فِي الضُّلُوعِ وَأَلْهَبَا</span></div>
           <div class="verse"><span>تَظَلُّ رُسُومُ الدَّارِ فِي الْقَلْبِ مَنْزِلًا</span><span>يُضِيءُ طَرِيقَ الْعُمْرِ مَهْمَا تَغَرَّبَا</span></div>
-          <div class="poem-card-sign">محمد علي أحمد الحطاب</div>
+          <div class="poem-sign">محمد علي أحمد الحطاب</div>
         </div>
 
-        <figure class="site-logo">
-          <img src="zikr.gif" alt="ألا بذكر الله تطمئن القلوب — سبحان الله والحمد لله ولا إله إلا الله والله أكبر" width="896" height="1200" loading="lazy" decoding="async">
-        </figure>
-
-        <div class="poem-frame" id="baajaSection">
-          <figure>
-            <img src="baaja.png" alt="لوحة بعاجة: تغيّرت تلك الديار وشاب من قهر الزمان بهاؤها وجمالها" width="1200" height="640" loading="lazy" decoding="async">
-            <figcaption class="sr-only">تَغَيَّرَتْ تِلْكَ الدِّيَارُ، وَشَابَ مِنْ قَهْرِ الزَّمَانِ بَهَاؤُهَا وَجَمَالُهَا. فَنَظَرْتُ وَالأَحْزَانُ تَقْطَعُ مُهْجَتِي، فَصَرَخْتُ: أَنَّى هَكَذَا تَبَدَّلَ حَالُهَا؟ وَذَوَى بَهَاءُ الأَمْسِ فِي أَرْجَائِهَا، وَغَدَتْ مَعَالِمُهَا تُثِيرُ سُؤَالَهَا. وَكَأَنَّنِي أَمْشِي بِهَا مُتَحَسِّرًا، أَبْكِي الزَّمَانَ وَأَسْتَعِيدُ خَيَالَهَا. محمد علي أحمد الحطاب.</figcaption>
-          </figure>
+        <div class="panel">
+          <h2 class="section-title" style="margin-bottom:12px">لوحات وتوثيق</h2>
+          <div class="artwork-tabs" role="tablist" aria-label="اختر اللوحة">
+            <button class="tab-btn active" type="button" data-art="dijlah.png" data-alt="لوحة قصيدة الشرقاط على ضفاف دجلة بقلم محمد علي أحمد الحطاب" data-cap="الشرقاط على ضفاف دجلة — محمد علي أحمد الحطاب.">دجلة والشرقاط</button>
+            <button class="tab-btn" type="button" data-art="al-shirqat.png" data-alt="الشرقاط — قصيدة وتوثيق بقلم محمد علي أحمد الحطاب" data-cap="يا موطن المجد ويا فجرًا نلوذ به — محمد علي أحمد الحطاب.">موطن المجد</button>
+            <button class="tab-btn" type="button" data-art="baaja.png" data-alt="لوحة بعاجة بقلم محمد علي أحمد الحطاب" data-cap="تغيّرت تلك الديار وشاب من قهر الزمان بهاؤها — محمد علي أحمد الحطاب.">لوحة بعاجة</button>
+          </div>
+          <div class="artwork-stage">
+            <img id="artImg" src="dijlah.png" alt="لوحة قصيدة الشرقاط على ضفاف دجلة بقلم محمد علي أحمد الحطاب" loading="lazy" decoding="async">
+            <p class="artwork-caption" id="artCap">الشرقاط على ضفاف دجلة — محمد علي أحمد الحطاب.</p>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <div class="content-grid pic-grid" id="picGrid">
-          <article class="content-card" data-search="صور دينية اسلامية خلفيات اذكار ادعية religious">
-            <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg></span></div>
-            <h3>صور دينية</h3>
-            <p>مجموعة من الصور والبطاقات الدينية والأذكار — حمّلها أو شاركها مجانًا مع أحبابك.</p>
-            <button class="btn" type="button" data-open="religiousModal">افتح الصور الدينية <span aria-hidden="true">←</span></button>
-          </article>
-
-          <article class="content-card" data-search="معرض الصور صور فوتوغرافية gallery photos ذاكرة">
-            <div class="card-top"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></span></div>
-            <h3>معرض الصور</h3>
-            <p>صور ولقطات وتاريخ مصوَّر من مدينة الشرقاط.</p>
-            <button class="btn" type="button" data-open="galleryModal">افتح المعرض <span aria-hidden="true">←</span></button>
-          </article>
-        </div>
-
-        <figure class="site-logo">
-          <img src="ibrahimia.gif" alt="الصلوات الإبراهيمية — اللهم صل على محمد وعلى آل محمد" loading="lazy" decoding="async">
-        </figure>
-
-        <article class="media-card">
-          <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></span>
-          <h3>أرسل كتابك أو روايتك</h3>
-          <p>هل لديك كتاب أو رواية؟ أرسلها بصيغة PDF عبر البريد الإلكتروني لنراجعها وننشرها باسمك في صفحة المؤلفات.</p>
+    <!-- إرسال كتاب ومشاركة الموقع -->
+    <section class="section" aria-label="إرسال مؤلف ومشاركة الموقع">
+      <div class="container bottom-grid">
+        <div class="panel">
+          <h2>أرسل كتابك أو روايتك</h2>
+          <p class="panel-sub">هل لديك كتاب أو رواية؟ أرسلها بصيغة PDF عبر البريد الإلكتروني لنراجعها وننشرها باسمك في صفحة المؤلفات.</p>
           <label class="pledge" for="pledgeBook">
             <input type="checkbox" id="pledgeBook">
             <span><strong>تعهّد:</strong> أُقرّ بأنني مؤلف المحتوى الذي أرسله (كتاب، رواية، نص أو صور) أو مالك حقوقه كاملة، وأتحمّل المسؤولية القانونية عنه، وأوافق على نشره في الموقع باسمي.</span>
           </label>
-          <a class="btn" id="bookLink" href="sendbook.html">أرسل كتابك عبر البريد <span aria-hidden="true">←</span></a>
-        </article>
+          <a class="text-link" id="bookLink" href="sendbook.html">أرسل كتابك عبر البريد ←</a>
+        </div>
 
-        <div class="share-site" id="shareSite">
-          <h3>شارك الموقع مع أحبابك</h3>
-          <p>ساهم في نشر الموقع بمشاركته مع أهلك وأصدقائك.</p>
-          <div class="share-site-btns">
-            <button class="btn" id="siteShareBtn" type="button">↗ شارك الموقع</button>
-            <button class="btn" id="siteWa" type="button" hidden>واتساب</button>
-            <button class="btn" id="siteMs" type="button" hidden>ماسنجر</button>
-            <button class="btn" id="siteCp" type="button">نسخ الرابط</button>
+        <div class="panel" id="shareSite">
+          <h2>شارك الموقع مع أحبابك</h2>
+          <p class="panel-sub">ساهم في نشر الموقع بمشاركته مع أهلك وأصدقائك.</p>
+          <div class="share-btns">
+            <button class="text-link" id="siteShareBtn" type="button">↗ شارك الموقع</button>
+            <button class="text-link" id="siteWa" type="button" hidden>واتساب</button>
+            <button class="text-link" id="siteMs" type="button" hidden>ماسنجر</button>
+            <button class="text-link" id="siteCp" type="button">نسخ الرابط</button>
           </div>
         </div>
       </div>
@@ -831,14 +739,17 @@
         <a href="scholars.html">علماء الشرقاط</a>
         <a href="book.html">المؤلفات</a>
         <a href="https://baramjak2.wordpress.com" target="_blank" rel="noopener noreferrer">المدونة ↗</a>
-        <a id="waFooter" href="#" target="_blank" rel="noopener noreferrer" hidden>هل لديك ملاحظة؟ راسلنا عبر واتساب ↗</a>
+        <a id="waFooter" href="#" target="_blank" rel="noopener noreferrer" hidden>راسلنا عبر واتساب ↗</a>
       </nav>
     </div>
   </footer>
 
-  <button class="back-to-top" id="backToTop" type="button" aria-label="العودة إلى أعلى الصفحة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="العودة إلى أعلى الصفحة">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <!-- النوافذ المنبثقة -->
   <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" hidden>
     <div class="modal-panel">
       <div class="modal-head">
@@ -847,8 +758,8 @@
       </div>
       <div class="modal-body">
         <iframe class="video-frame" id="youtubeFrame" title="فيديوهات قناة الشرقاط الثقافي" data-src="https://www.youtube.com/embed?listType=playlist&list=UUaCmR_yzL9lKNm7B22ZV-3A" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <p>إن لم تظهر الفيديوهات، افتح القناة مباشرة على YouTube.</p>
-        <a class="btn" style="color:var(--brown)" href="https://www.youtube.com/channel/UCaCmR_yzL9lKNm7B22ZV-3A" target="_blank" rel="noopener noreferrer">فتح القناة على YouTube ↗</a>
+        <p class="mt">إن لم تظهر الفيديوهات، افتح القناة مباشرة على YouTube.</p>
+        <a class="text-link" style="color:var(--ink-dark)" href="https://www.youtube.com/channel/UCaCmR_yzL9lKNm7B22ZV-3A" target="_blank" rel="noopener noreferrer">فتح القناة على YouTube ↗</a>
       </div>
     </div>
   </div>
@@ -862,11 +773,11 @@
       <div class="modal-body">
         <p>اضغط على أي صورة لتكبيرها، ثم حمّلها أو شاركها مجانًا</p>
         <div class="fb-note" id="fbNote" hidden>
-          <strong>تنبيه لزوّار فيسبوك:</strong> متصفح فيسبوك الداخلي لا يسمح بتحميل الصور من المواقع. لتحميل الصورة اضغط على النقاط <strong>⋯</strong> (أو <strong>⋮</strong>) في أعلى الشاشة واختر <strong>«فتح في المتصفح»</strong> (Chrome أو Safari)، ثم حمّل الصورة بالزر المخصص. ويمكنك مشاركتها عبر واتساب أو ماسنجر مباشرة.
+          <strong>تنبيه لزوّار فيسبوك:</strong> متصفح فيسبوك الداخلي لا يسمح بتحميل الصور مباشرة. افتح القائمة العلوية واختر <strong>«فتح في المتصفح»</strong> لتحميلها بسهولة.
         </div>
-        <div class="modal-status" id="religiousStatus" role="status">جارٍ عرض الصور…</div>
+        <div id="religiousStatus" role="status">جارٍ عرض الصور…</div>
         <div class="gallery-grid mt" id="religiousGrid"></div>
-        <button class="btn mt" style="color:var(--brown)" id="retryReligious" type="button">إعادة المحاولة ↻</button>
+        <button class="text-link mt" style="color:var(--ink-dark)" id="retryReligious" type="button">إعادة المحاولة ↻</button>
       </div>
     </div>
   </div>
@@ -879,9 +790,9 @@
       </div>
       <div class="modal-body">
         <p>اضغط على أي صورة لتكبيرها.</p>
-        <div class="modal-status" id="galleryStatus" role="status">جارٍ عرض الصور…</div>
+        <div id="galleryStatus" role="status">جارٍ عرض الصور…</div>
         <div class="gallery-grid mt" id="galleryGrid"></div>
-        <button class="btn mt" style="color:var(--brown)" id="retryGallery" type="button">إعادة المحاولة ↻</button>
+        <button class="text-link mt" style="color:var(--ink-dark)" id="retryGallery" type="button">إعادة المحاولة ↻</button>
       </div>
     </div>
   </div>
@@ -894,20 +805,20 @@
       </div>
       <img class="lightbox-image" id="lightboxImage" alt="">
       <div class="img-menu" id="imgMenu" role="menu" hidden>
-        <button class="btn" id="imgSave" type="button" role="menuitem">حفظ الصورة</button>
-        <button class="btn" id="imgShare" type="button" role="menuitem">مشاركة</button>
-        <button class="btn" id="imgOpen" type="button" role="menuitem">فتح في المتصفح</button>
+        <button class="text-link" id="imgSave" type="button" role="menuitem">حفظ الصورة</button>
+        <button class="text-link" id="imgShare" type="button" role="menuitem">مشاركة</button>
+        <button class="text-link" id="imgOpen" type="button" role="menuitem">فتح في المتصفح</button>
       </div>
       <div class="share-bar" id="shareBar" hidden>
-        <button class="btn" id="dlBtn" type="button">تحميل</button>
-        <button class="btn" id="shBtn" type="button">مشاركة</button>
-        <button class="btn" id="waBtn" type="button" hidden>واتساب</button>
-        <button class="btn" id="msBtn" type="button" hidden>ماسنجر</button>
-        <button class="btn" id="cpBtn" type="button">نسخ الرابط</button>
+        <button class="text-link" id="dlBtn" type="button">تحميل</button>
+        <button class="text-link" id="shBtn" type="button">مشاركة</button>
+        <button class="text-link" id="waBtn" type="button" hidden>واتساب</button>
+        <button class="text-link" id="msBtn" type="button" hidden>ماسنجر</button>
+        <button class="text-link" id="cpBtn" type="button">نسخ الرابط</button>
       </div>
       <div class="share-hint" id="shareHint" hidden>
-        <p style="margin:0 0 8px">متصفح فيسبوك الداخلي يمنع تحميل الصور. اضغط مطوّلًا على الصورة لتظهر قائمة الحفظ، أو اضغط الزر التالي لفتح الموقع في المتصفح ثم حمّل الصورة بسهولة:</p>
-        <button class="btn" style="color:var(--brown)" id="extBtn" type="button">فتح في المتصفح وتحميل الصورة</button>
+        <p style="margin:0 0 8px">اضغط مطوّلًا على الصورة لحفظها، أو افتح الصفحة في المتصفح الخارجي:</p>
+        <button class="text-link" style="color:var(--ink-dark)" id="extBtn" type="button">فتح في المتصفح وتحميل الصورة</button>
       </div>
     </div>
   </div>
@@ -920,7 +831,7 @@
       </div>
       <div class="modal-body">
         <div class="about-layout">
-          <img class="about-avatar" src="me.jpg" alt="صورة محمد علي أحمد الحطاب الجبوري" width="105" height="105">
+          <img class="about-avatar" src="me.jpg" alt="صورة محمد علي أحمد الحطاب الجبوري" width="100" height="100">
           <div>
             <h3>أهلًا وسهلًا بك زائرنا الكريم، أنا محمد علي أحمد الحطاب الجبوري</h3>
             <p>الشرقاط الثقافي الأول موقع ثقافي يهتمّ بتاريخ الشرقاط وتراثها وذاكرتها، ويوثّق قصص أهلها وسِيَرهم وموروثهم المحلي، إلى جانب المؤلفات والمقالات والمحتوى المرئي.</p>
@@ -934,31 +845,101 @@
   <script>
     "use strict";
 
-    /* 1. القرآن الكريم */
-    const surahSelect = document.getElementById('surahSelect');
-    const quranAudio = document.getElementById('quranAudio');
-    const quranAudioWrap = document.getElementById('quranAudioWrap');
-    const quranNowPlaying = document.getElementById('quranNowPlaying');
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+    const setText = (sel, text) => { const e = $(sel); if (e) e.textContent = text; };
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = $("#toast"); if (!t) return;
+      t.textContent = msg; t.classList.add("visible");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("visible"), 3600);
+    }
+
+    /* القائمة */
+    const menuToggle = $("#menuToggle");
+    const navPills = $("#navPills");
+    function closeMenu() {
+      navPills.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+    menuToggle.addEventListener("click", () => {
+      const open = navPills.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+    $$("#navPills a").forEach(l => l.addEventListener("click", closeMenu));
+    addEventListener("resize", () => { if (innerWidth > 780) closeMenu(); });
+
+    /* تبديل اللوحات التوثيقية */
+    $$(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        $$(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const img = $("#artImg");
+        img.src = btn.dataset.art;
+        img.alt = btn.dataset.alt;
+        setText("#artCap", btn.dataset.cap);
+      });
+    });
+
+    /* القرآن الكريم */
+    const surahSelect = $("#surahSelect");
+    const quranAudio = $("#quranAudio");
+    const quranAudioWrap = $("#quranAudioWrap");
+    const quranNowPlaying = $("#quranNowPlaying");
     const reciterSlug = "abdul_basit_murattal";
     const surahNames = ["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
-    const surahs = surahNames.map((name, i) => ({ n: i + 1, name }));
-    surahs.forEach(s => {
-      const opt = document.createElement('option');
-      opt.value = s.n; opt.textContent = `${s.n}. ${s.name}`;
-      surahSelect.appendChild(opt);
+    surahNames.forEach((name, i) => {
+      const opt = document.createElement("option");
+      opt.value = i + 1;
+      opt.textContent = `${i + 1}. ${name}`;
+      surahSelect.append(opt);
     });
-    function playSurah() {
-      const surahNum = surahSelect.value;
-      const surahName = surahs.find(s => s.n == surahNum)?.name || '';
-      if (!surahNum) { quranAudioWrap.classList.remove('active'); return; }
-      const paddedNum = String(surahNum).padStart(3, '0');
-      quranAudio.src = `https://download.quranicaudio.com/quran/${reciterSlug}/${paddedNum}.mp3`;
-      quranNowPlaying.textContent = `سورة ${surahName} — بصوت الشيخ عبد الباسط عبد الصمد`;
-      quranAudioWrap.classList.add('active');
+    surahSelect.addEventListener("change", () => {
+      const num = Number(surahSelect.value);
+      if (!num) { quranAudioWrap.classList.remove("active"); return; }
+      quranAudio.src = `https://download.quranicaudio.com/quran/${reciterSlug}/${String(num).padStart(3, "0")}.mp3`;
+      quranNowPlaying.textContent = `سورة ${surahNames[num - 1]} — بصوت الشيخ عبد الباسط عبد الصمد`;
+      quranAudioWrap.classList.add("active");
       quranAudio.play().catch(() => {});
-    }
-    surahSelect.addEventListener('change', playSurah);
+    });
 
+    /* حديث اليوم */
+    (function () {
+      const v = "?d=" + new Date().toISOString().slice(0, 10);
+      $("#dailyLink").href = "daily.pdf" + v;
+      if (innerWidth > 800) {
+        const f = $("#dailyFrame");
+        f.src = "daily.pdf" + v;
+        f.style.display = "block";
+      }
+      fetch("daily.pdf" + v, { method: "HEAD" }).then(r => {
+        const d = r.headers.get("last-modified");
+        if (d) setText("#dailyDate", "آخر تحديث: " + new Date(d).toLocaleDateString("ar-IQ", { day: "numeric", month: "long", year: "numeric" }));
+      }).catch(() => {});
+    })();
+
+    /* البحث */
+    function normalizeText(v) {
+      return String(v || "").normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0670\u06d6-\u06ed]/g, "")
+        .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase().trim();
+    }
+    const searchInput = $("#siteSearch");
+    const cards = $$(".card");
+    const cardIndex = cards.map(c => normalizeText(c.textContent + " " + (c.dataset.search || "")));
+    searchInput.addEventListener("input", () => {
+      const q = normalizeText(searchInput.value);
+      let visible = 0;
+      cards.forEach((c, i) => {
+        const ok = !q || cardIndex[i].includes(q);
+        c.hidden = !ok;
+        if (ok) visible++;
+      });
+      $("#noResults").style.display = visible ? "none" : "block";
+      setText("#searchStatus", q ? `النتائج: ${visible} من ${cards.length}` : "");
+    });
+
+    /* إعدادات GitHub والملفات */
     const CONFIG = {
       githubUser: "mhamalgporee-ctrl",
       githubRepo: "mhamalgporee-ctrl.github.io",
@@ -969,67 +950,14 @@
       cacheMinutes: 60,
       newCoverIndex: 0
     };
-    const $ = (s, r = document) => r.querySelector(s);
-    const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-    const setText = (sel, text) => { const e = $(sel); if (e) e.textContent = text; };
-    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let toastTimer;
-    function showToast(msg) {
-      const t = $("#toast"); if (!t) return;
-      t.textContent = msg; t.classList.add("visible");
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("visible"), 3600);
-    }
-    const menuToggle = $("#menuToggle"); const navLinks = $("#navLinks");
-    function closeMenu() { navLinks.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false"); menuToggle.setAttribute("aria-label", "فتح قائمة التنقل"); }
-    menuToggle.addEventListener("click", () => {
-      const open = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(open));
-      menuToggle.setAttribute("aria-label", open ? "إغلاق قائمة التنقل" : "فتح قائمة التنقل");
-    });
-    $$("#navLinks a").forEach(l => l.addEventListener("click", closeMenu));
-    addEventListener("resize", () => { if (innerWidth > 780) closeMenu(); });
 
-    /* حركة خفيفة جدًا للصورة الرئيسية عند التمرير */
-    (function () {
-      const hp = $("#heroPhoto"); if (!hp || reduceMotion) return;
-      let ticking = false;
-      addEventListener("scroll", () => {
-        if (ticking || scrollY > 900) return; ticking = true;
-        requestAnimationFrame(() => { hp.style.setProperty("--py", Math.min(scrollY * 0.04, 24) + "px"); ticking = false; });
-      }, { passive: true });
-    })();
-
-    (function () {
-      const v = "?d=" + new Date().toISOString().slice(0, 10);
-      const link = $("#dailyLink"); link.href = "daily.pdf" + v;
-      if (innerWidth > 800) { const f = $("#dailyFrame"); f.src = "daily.pdf" + v; f.style.display = "block"; }
-      fetch("daily.pdf" + v, { method: "HEAD" }).then(r => {
-        const d = r.headers.get("last-modified");
-        if (d) setText("#dailyDate", "آخر تحديث: " + new Date(d).toLocaleDateString("ar-IQ", { day: "numeric", month: "long", year: "numeric" }));
-      }).catch(() => {});
-    })();
-
-    function normalizeText(v) {
-      return String(v || "").normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0670\u06d6-\u06ed]/g, "").replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase().trim();
-    }
-    const searchInput = $("#siteSearch");
-    const contentCards = $$(".content-card");
-    const cardIndex = contentCards.map(c => normalizeText(c.textContent + " " + c.dataset.search));
-    function runSearch() {
-      const q = normalizeText(searchInput.value); let visible = 0;
-      contentCards.forEach((c, i) => {
-        const match = !q || cardIndex[i].includes(q); c.hidden = !match; if (match) visible++;
-      });
-      $("#noResults").style.display = visible ? "none" : "block";
-      setText("#searchStatus", q ? `النتائج: ${visible} من ${contentCards.length}` : "");
-    }
-    searchInput.addEventListener("input", runSearch);
-
-    let openModals = []; let previousFocus = null;
+    let openModals = [], previousFocus = null;
     function openModal(id) {
-      const m = document.getElementById(id); if (!m || !m.hidden) return;
+      const m = document.getElementById(id);
+      if (!m || !m.hidden) return;
       if (!openModals.length) previousFocus = document.activeElement;
-      m.hidden = false; openModals.push(m);
+      m.hidden = false;
+      openModals.push(m);
       history.pushState({ modal: id, depth: openModals.length }, "", "#" + id);
       document.body.classList.add("modal-open");
       if (id === "videoModal") { const f = $("#youtubeFrame"); if (!f.getAttribute("src")) f.src = f.dataset.src; }
@@ -1041,11 +969,13 @@
       if (!m || m.hidden) return;
       if (m.id === "videoModal") $("#youtubeFrame").removeAttribute("src");
       if (m.id === "lightboxModal") $("#lightboxImage").removeAttribute("src");
-      m.hidden = true; openModals = openModals.filter(x => x !== m);
+      m.hidden = true;
+      openModals = openModals.filter(x => x !== m);
       if (!openModals.length) { document.body.classList.remove("modal-open"); previousFocus?.focus?.(); }
     }
     function closeModal(m) {
-      const top = openModals[openModals.length - 1]; const depth = history.state && history.state.depth;
+      const top = openModals[openModals.length - 1];
+      const depth = history.state && history.state.depth;
       if (top === m && depth === openModals.length) history.back(); else hideModal(m);
     }
     addEventListener("popstate", () => {
@@ -1059,24 +989,33 @@
       m.addEventListener("click", e => { if (e.target === m) closeModal(m); });
     });
     document.addEventListener("keydown", e => {
-      const top = openModals[openModals.length - 1]; if (!top) return;
-      if (e.key === "Escape") return closeModal(top);
-      if (e.key === "Tab") {
-        const items = $$("button,a[href],input,iframe", top).filter(el => !el.disabled && el.offsetParent !== null);
-        if (!items.length) return;
-        const first = items[0], last = items[items.length - 1];
-        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-      }
+      const top = openModals[openModals.length - 1];
+      if (top && e.key === "Escape") closeModal(top);
     });
 
     async function fetchFromJsDelivr(folder) {
       const url = `https://data.jsdelivr.com/v1/packages/gh/${CONFIG.githubUser}/${CONFIG.githubRepo}@main?structure=flat`;
-      const r = await fetch(url); if (!r.ok) throw new Error(`تعذّر تحميل الملفات (HTTP ${r.status}).`);
-      const d = await r.json(); const prefix = "/" + folder + "/";
-      return (d.files || []).filter(f => f.name && f.name.startsWith(prefix) && !f.name.slice(prefix.length).includes("/")).map(f => {
-        const n = f.name.slice(prefix.length); return { name: n, download_url: folder + "/" + encodeURIComponent(n) };
-      });
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(`تعذّر تحميل الملفات (HTTP ${r.status}).`);
+      const d = await r.json();
+      const prefix = "/" + folder + "/";
+      return (d.files || [])
+        .filter(f => f.name && f.name.startsWith(prefix) && !f.name.slice(prefix.length).includes("/"))
+        .map(f => {
+          const n = f.name.slice(prefix.length);
+          return { name: n, download_url: folder + "/" + encodeURIComponent(n) };
+        });
+    }
+    async function fetchViaApi(folder) {
+      const key = "gh:" + folder;
+      try { const c = JSON.parse(sessionStorage.getItem(key)); if (c && Date.now() - c.t < CONFIG.cacheMinutes * 60000) return c.d; } catch {}
+      const url = `https://api.github.com/repos/${CONFIG.githubUser}/${CONFIG.githubRepo}/contents/${encodeURIComponent(folder)}`;
+      const r = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
+      if (!r.ok) throw new Error(`تعذّر تحميل الملفات (HTTP ${r.status}).`);
+      const d = await r.json();
+      const files = d.filter(i => i && i.type === "file" && i.download_url).map(i => ({ name: i.name, download_url: i.download_url }));
+      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: files })); } catch {}
+      return files;
     }
     async function fetchGitHubFiles(folder) {
       try { return await fetchViaApi(folder); } catch (e) {
@@ -1084,21 +1023,7 @@
         throw e;
       }
     }
-    async function fetchViaApi(folder) {
-      const key = "gh:" + folder;
-      try { const c = JSON.parse(sessionStorage.getItem(key)); if (c && Date.now() - c.t < CONFIG.cacheMinutes * 60000) return c.d; } catch {}
-      const url = `https://api.github.com/repos/${CONFIG.githubUser}/${CONFIG.githubRepo}/contents/${encodeURIComponent(folder)}`;
-      const r = await fetch(url, { headers: { Accept: "application/vnd.github+json" } });
-      if (!r.ok) {
-        if (r.status === 403 || r.status === 429) throw new Error("وصلنا إلى الحد المؤقت للطلبات من GitHub. حاول بعد قليل.");
-        if (r.status === 404) throw new Error(`لم يتم العثور على مجلد "${folder}" في المستودع. يرجى إنشاؤه ورفع الصور داخله.`);
-        throw new Error(`تعذّر تحميل الملفات (HTTP ${r.status}).`);
-      }
-      const d = await r.json(); if (!Array.isArray(d)) throw new Error("استجابة الملفات غير متوقعة.");
-      const files = d.filter(i => i && i.type === "file" && i.download_url).map(i => ({ name: i.name, download_url: i.download_url }));
-      try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), d: files })); } catch {}
-      return files;
-    }
+
     const naturalArabicSort = (a, b) => a.name.localeCompare(b.name, "ar", { numeric: true, sensitivity: "base" });
     const cleanName = n => n.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ");
     const isImage = f => /\.(jpe?g|png|webp|gif|avif)$/i.test(f.name);
@@ -1109,16 +1034,18 @@
     const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     const isAndroid = /Android/i.test(navigator.userAgent);
     const SITE = location.origin + location.pathname;
+
     function setShare(url, name, file) {
       curShare = url ? { url: new URL(url, location.href).href, name, link: SITE + "?r=" + encodeURIComponent(file || "") } : null;
       $("#imgMenu").hidden = true;
       $("#shareBar").hidden = !curShare;
       $("#shareHint").hidden = !curShare || !inFB;
       $("#shBtn").hidden = !navigator.share;
-      $("#waBtn").hidden = !isMobile; $("#msBtn").hidden = !isMobile;
+      $("#waBtn").hidden = !isMobile;
+      $("#msBtn").hidden = !isMobile;
     }
     async function getBlob() { const r = await fetch(curShare.url); if (!r.ok) throw new Error("fetch"); return r.blob(); }
-    const extOf = b => (b.type.split("/")[1] || "jpg").replace("jpeg", "jpg").replace("svg+xml", "svg");
+    const extOf = b => (b.type.split("/")[1] || "jpg").replace("jpeg", "jpg");
 
     function openExternal() {
       if (!curShare) return;
@@ -1127,7 +1054,7 @@
         location.href = "intent://" + u.host + u.pathname + u.search + "#Intent;scheme=https;S.browser_fallback_url=" + encodeURIComponent(curShare.link) + ";end";
       } else {
         copyLink();
-        showToast("افتح قائمة ⋯ في الأعلى واختر «فتح في Safari»");
+        showToast("افتح قائمة المتصفح واختر «فتح في Safari»");
       }
     }
     $("#extBtn").addEventListener("click", openExternal);
@@ -1136,13 +1063,16 @@
       if (!curShare) return;
       if (inFB) return openExternal();
       try {
-        const b = await getBlob(); const a = document.createElement("a");
-        a.href = URL.createObjectURL(b); a.download = (curShare.name || "image") + "." + extOf(b);
+        const b = await getBlob();
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(b);
+        a.download = (curShare.name || "image") + "." + extOf(b);
         document.body.append(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(a.href), 4000);
         showToast("جارٍ التحميل…");
       } catch { showToast("اضغط مطوّلًا على الصورة واختر «حفظ الصورة»"); }
     });
+
     $("#shBtn").addEventListener("click", async () => {
       if (!curShare) return;
       const text = curShare.name + " — الشرقاط الثقافي الأول\n" + curShare.link;
@@ -1154,6 +1084,7 @@
       try { await navigator.share({ title: curShare.name, text: curShare.name, url: curShare.link }); }
       catch (e) { if (!e || e.name !== "AbortError") copyLink(); }
     });
+
     $("#waBtn").addEventListener("click", () => {
       if (curShare) location.href = "whatsapp://send?text=" + encodeURIComponent(curShare.name + "\n" + curShare.link);
     });
@@ -1163,32 +1094,16 @@
     async function copyLink() {
       const t = curShare.link;
       try { await navigator.clipboard.writeText(t); showToast("تم نسخ الرابط"); return; } catch {}
-      try {
-        const ta = document.createElement("textarea"); ta.value = t; ta.style.cssText = "position:fixed;opacity:0";
-        document.body.append(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove();
-        showToast(ok ? "تم نسخ الرابط" : t);
-      } catch { showToast(t); }
+      showToast(t);
     }
     $("#cpBtn").addEventListener("click", () => curShare && copyLink());
-
-    (function () {
-      if (!inFB) return;
-      const img = $("#lightboxImage"), menu = $("#imgMenu"); let t;
-      const hide = () => { menu.hidden = true; };
-      const show = () => { if (curShare) menu.hidden = false; };
-      img.addEventListener("touchstart", () => { clearTimeout(t); t = setTimeout(show, 450); }, { passive: true });
-      ["touchend", "touchmove", "touchcancel"].forEach(ev => img.addEventListener(ev, () => clearTimeout(t), { passive: true }));
-      img.addEventListener("contextmenu", e => { e.preventDefault(); show(); });
-      $("#imgSave").addEventListener("click", () => { hide(); $("#dlBtn").click(); });
-      $("#imgShare").addEventListener("click", () => { hide(); (navigator.share ? $("#shBtn") : $("#cpBtn")).click(); });
-      $("#imgOpen").addEventListener("click", () => { hide(); openExternal(); });
-      $("#lightboxModal").addEventListener("click", e => { if (!menu.hidden && !menu.contains(e.target)) hide(); });
-    })();
 
     let religiousLoaded = false;
     async function loadReligious(force = false) {
       if (religiousLoaded && !force) return;
-      const grid = $("#religiousGrid"); setText("#religiousStatus", "جارٍ عرض الصور…"); grid.replaceChildren();
+      const grid = $("#religiousGrid");
+      setText("#religiousStatus", "جارٍ عرض الصور…");
+      grid.replaceChildren();
       try {
         const photos = (await fetchGitHubFiles(CONFIG.religiousFolder)).filter(isImage).sort(naturalArabicSort);
         if (!photos.length) return setText("#religiousStatus", "لا توجد صور داخل مجلد religious بعد.");
@@ -1196,18 +1111,22 @@
         const frag = document.createDocumentFragment();
         photos.forEach(photo => {
           const name = cleanName(photo.name);
-          const b = document.createElement("button"); b.type = "button"; b.className = "gallery-item"; b.dataset.file = photo.name; b.setAttribute("aria-label", `تكبير الصورة ${name}`);
-          const img = document.createElement("img"); img.src = photo.download_url; img.alt = name; img.loading = "lazy"; img.decoding = "async";
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "gallery-item"; b.dataset.file = photo.name;
+          const img = document.createElement("img");
+          img.src = photo.download_url; img.alt = name; img.loading = "lazy"; img.decoding = "async";
           b.append(img);
           b.addEventListener("click", () => {
-            const lb = $("#lightboxImage"); lb.src = img.src; lb.alt = name;
+            $("#lightboxImage").src = img.src;
+            $("#lightboxImage").alt = name;
             setText("#lightboxTitle", name || "عرض الصورة");
             setShare(img.src, name, photo.name);
             openModal("lightboxModal");
           });
           frag.append(b);
         });
-        grid.append(frag); religiousLoaded = true;
+        grid.append(frag);
+        religiousLoaded = true;
         if (pendingImg) { const t = $$("#religiousGrid .gallery-item").find(x => x.dataset.file === pendingImg); pendingImg = null; t && t.click(); }
       } catch (e) { setText("#religiousStatus", e.message || "تعذّر عرض الصور الدينية."); }
     }
@@ -1216,7 +1135,9 @@
     let galleryLoaded = false;
     async function loadGallery(force = false) {
       if (galleryLoaded && !force) return;
-      const grid = $("#galleryGrid"); setText("#galleryStatus", "جارٍ عرض الصور…"); grid.replaceChildren();
+      const grid = $("#galleryGrid");
+      setText("#galleryStatus", "جارٍ عرض الصور…");
+      grid.replaceChildren();
       try {
         const photos = (await fetchGitHubFiles(CONFIG.photosFolder)).filter(isImage).sort(naturalArabicSort);
         if (!photos.length) return setText("#galleryStatus", "لا توجد صور مدعومة داخل مجلد photos.");
@@ -1224,18 +1145,22 @@
         const frag = document.createDocumentFragment();
         photos.forEach(photo => {
           const name = cleanName(photo.name);
-          const b = document.createElement("button"); b.type = "button"; b.className = "gallery-item"; b.setAttribute("aria-label", `تكبير الصورة ${name}`);
-          const img = document.createElement("img"); img.src = photo.download_url; img.alt = name; img.loading = "lazy"; img.decoding = "async";
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "gallery-item";
+          const img = document.createElement("img");
+          img.src = photo.download_url; img.alt = name; img.loading = "lazy"; img.decoding = "async";
           b.append(img);
           b.addEventListener("click", () => {
-            const lb = $("#lightboxImage"); lb.src = img.src; lb.alt = name;
+            $("#lightboxImage").src = img.src;
+            $("#lightboxImage").alt = name;
             setText("#lightboxTitle", name || "عرض الصورة");
             setShare(null);
             openModal("lightboxModal");
           });
           frag.append(b);
         });
-        grid.append(frag); galleryLoaded = true;
+        grid.append(frag);
+        galleryLoaded = true;
       } catch (e) { setText("#galleryStatus", e.message || "تعذّر عرض الصور."); }
     }
     $("#retryGallery").addEventListener("click", () => loadGallery(true));
@@ -1247,14 +1172,21 @@
         if (!covers.length) return;
         covers.forEach((cover, idx) => {
           const name = cleanName(cover.name);
-          const a = document.createElement("a"); a.href = "book.html"; a.title = name; a.setAttribute("aria-label", name);
-          const img = document.createElement("img"); img.src = cover.download_url; img.alt = name; img.loading = "lazy"; img.decoding = "async";
+          const a = document.createElement("a");
+          a.href = "book.html"; a.title = name;
+          const img = document.createElement("img");
+          img.src = cover.download_url; img.alt = name; img.loading = "lazy"; img.decoding = "async";
           a.append(img);
-          if (idx === CONFIG.newCoverIndex) { const b = document.createElement("span"); b.className = "new-badge"; b.textContent = "جديد"; a.append(b); }
+          if (idx === CONFIG.newCoverIndex) {
+            const b = document.createElement("span");
+            b.className = "new-badge"; b.textContent = "جديد";
+            a.append(b);
+          }
           strip.append(a);
         });
-        strip.hidden = false; if (covers.length > 1) $("#swipeHint").hidden = false;
-      } catch (e) { console.error("تعذّر تحميل أغلفة الكتب:", e); }
+        strip.hidden = false;
+        if (covers.length > 1) $("#swipeHint").hidden = false;
+      } catch {}
     }
     loadCovers();
 
@@ -1264,14 +1196,14 @@
       waf.hidden = false;
     }
 
-    const pledgeBook = $("#pledgeBook"); const bookBtn = $("#bookLink");
+    const pledgeBook = $("#pledgeBook"), bookBtn = $("#bookLink");
     const syncPledge = () => bookBtn.setAttribute("aria-disabled", String(!pledgeBook.checked));
     pledgeBook.addEventListener("change", syncPledge); syncPledge();
     bookBtn.addEventListener("click", e => { if (!pledgeBook.checked) { e.preventDefault(); showToast("يرجى تحديد خانة التعهّد أولًا."); } });
 
     const backToTop = $("#backToTop");
     addEventListener("scroll", () => backToTop.classList.toggle("visible", scrollY > 450), { passive: true });
-    backToTop.addEventListener("click", () => scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }));
+    backToTop.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
     setText("#year", new Date().getFullYear());
 
     (function () {
@@ -1283,16 +1215,13 @@
         try { await navigator.share({ title: "الشرقاط الثقافي الأول", text, url }); }
         catch (e) { if (!e || e.name !== "AbortError") copy(); }
       });
-      $("#siteWa").hidden = !isMobile; $("#siteMs").hidden = !isMobile;
+      $("#siteWa").hidden = !isMobile;
+      $("#siteMs").hidden = !isMobile;
       $("#siteWa").addEventListener("click", () => { location.href = "whatsapp://send?text=" + encodeURIComponent(text + "\n" + url); });
       $("#siteMs").addEventListener("click", () => { location.href = "fb-messenger://share/?link=" + encodeURIComponent(url); });
       async function copy() {
         try { await navigator.clipboard.writeText(url); showToast("تم نسخ رابط الموقع"); return; } catch {}
-        try {
-          const ta = document.createElement("textarea"); ta.value = url; ta.style.cssText = "position:fixed;opacity:0";
-          document.body.append(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove();
-          showToast(ok ? "تم نسخ رابط الموقع" : url);
-        } catch { showToast(url); }
+        showToast(url);
       }
       $("#siteCp").addEventListener("click", copy);
     })();
@@ -1311,4 +1240,3 @@
   </script>
 </body>
 </html>
-
