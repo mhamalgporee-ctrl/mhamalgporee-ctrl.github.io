@@ -81,10 +81,10 @@
     .skip-link:focus { transform: none; }
 
     .container { width: min(var(--container), calc(100% - 36px)); margin-inline: auto; }
-    .section { padding-block: 40px; }
+    .section { padding-block: 44px; }
     .section-head {
       display: flex; align-items: center; justify-content: space-between;
-      flex-wrap: wrap; gap: 16px; margin-bottom: 22px;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 24px;
     }
     .section-title {
       margin: 0; font-family: var(--font-head); font-size: clamp(1.5rem, 2.8vw, 2rem);
@@ -231,8 +231,8 @@
       to { transform: translateX(100vw); }
     }
 
-    /* الصور الفاصلة بين الأقسام */
-    .inter-banner { padding-block: 14px; }
+    /* الصور الفاصلة بين الأقسام بدون مربعات */
+    .inter-banner { padding-block: 18px; }
     .inter-logo { max-width: 440px; margin: 0 auto; }
     .inter-logo img {
       width: 100%; height: auto; border-radius: 14px;
@@ -240,16 +240,16 @@
       mask-image: radial-gradient(ellipse 74% 74% at 50% 50%, #000 58%, transparent 100%);
     }
     .artwork-card {
-      background: var(--bg-elev); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px; max-width: 960px; margin: 0 auto;
+      background: transparent; border: 0;
+      border-radius: 0; padding: 0; max-width: 960px; margin: 0 auto;
     }
     .artwork-card img { width: 100%; height: auto; border-radius: 12px; }
 
-    /* القرآن وحديث اليوم */
-    .tools-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
+    /* القرآن وحديث اليوم بدون مربعات */
+    .tools-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px 36px; }
     .panel {
-      background: var(--bg-elev); border: 1px solid var(--border);
-      border-radius: 16px; padding: 22px;
+      background: transparent; border: 0;
+      border-radius: 0; padding: 8px 0;
     }
     .panel h2 {
       display: inline-flex; align-items: center; gap: 8px;
@@ -273,7 +273,7 @@
       border-radius: 10px; border: 1px solid var(--border); background: #fff;
     }
 
-    /* البحث والأقسام الثقافية */
+    /* البحث والأقسام الثقافية بدون مربعات */
     .search-box {
       display: flex; align-items: center; gap: 10px;
       width: min(360px, 100%); padding: 8px 14px;
@@ -288,19 +288,20 @@
     .search-status { min-height: 20px; margin: 0 0 14px; color: var(--gold-bright); font-size: .85rem; }
 
     .cards-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 32px;
     }
     .card {
       display: flex; flex-direction: column; align-items: flex-start;
-      background: var(--bg-elev); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px; transition: .2s ease;
+      background: transparent; border: 0;
+      border-radius: 0; padding: 10px 0; transition: .2s ease;
     }
-    .card:hover { border-color: rgba(217, 177, 95, 0.45); transform: translateY(-2px); }
+    .card:hover { transform: none; }
+    .card:hover h3 { color: var(--gold-bright); }
     .card-featured { grid-column: 1 / -1; }
-    .card-ico { color: var(--gold); margin-bottom: 10px; }
+    .card-ico { color: var(--gold); margin-bottom: 8px; }
     .card-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; }
-    .card h3 { margin: 0 0 6px; font-family: var(--font-head); font-size: 1.35rem; color: #fff; }
-    .card p { margin: 0 0 14px; color: var(--muted); font-size: .9rem; line-height: 1.8; }
+    .card h3 { margin: 0 0 6px; font-family: var(--font-head); font-size: 1.35rem; color: #fff; transition: color .2s ease; }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: .9rem; line-height: 1.8; }
 
     .text-link {
       margin-top: auto; display: inline-flex; align-items: center; gap: 6px;
@@ -323,10 +324,10 @@
     .swipe-hint { margin: 0 0 8px; color: var(--gold-bright); font-size: .8rem; font-weight: 700; }
     .no-results { display: none; padding: 18px 0; color: var(--gold-bright); }
 
-    /* القصيدة */
+    /* القصيدة بدون مربع */
     .poem-box {
-      background: var(--bg-elev); border: 1px solid var(--border);
-      border-radius: 16px; padding: 24px; max-width: 860px; margin: 0 auto;
+      background: transparent; border: 0;
+      border-radius: 0; padding: 12px 0; max-width: 860px; margin: 0 auto;
     }
     .poem-title { margin: 0 0 12px; font-family: var(--font-head); font-size: 1.55rem; color: #fff; }
     .verse {
@@ -340,7 +341,7 @@
     .poem-sign { margin-top: 12px; color: var(--muted); font-size: .9rem; }
 
     /* إرسال كتاب ومشاركة الموقع */
-    .bottom-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 20px; }
+    .bottom-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px 36px; }
     .pledge {
       display: flex; gap: 10px; align-items: flex-start;
       margin: 0 0 14px; font-size: .88rem; color: var(--muted); cursor: pointer;
