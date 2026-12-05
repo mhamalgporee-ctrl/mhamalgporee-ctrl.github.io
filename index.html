@@ -63,12 +63,12 @@ button{cursor:pointer}
 .pill-gold:hover{background:var(--gold-bright);border-color:var(--gold-bright);color:#111}
 .menu-toggle{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:#fff}
 .hero{position:relative;min-height:min(82dvh,720px);display:grid;align-items:center;overflow:hidden;border-bottom:1px solid var(--border)}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.62) contrast(1.05)}
-.hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,14,17,.52) 0%,rgba(12,14,17,.25) 45%,rgba(12,14,17,.88) 100%),linear-gradient(90deg,rgba(12,14,17,.25) 0%,rgba(12,14,17,.72) 100%)}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(1) contrast(1.04) saturate(1.05)}
+.hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,14,17,.14) 0%,rgba(12,14,17,.04) 45%,rgba(12,14,17,.5) 100%),linear-gradient(90deg,rgba(12,14,17,.04) 0%,rgba(12,14,17,.34) 100%)}
 .hero-content{position:relative;z-index:2;max-width:700px;padding-block:48px}
-.hero-tagline{display:inline-block;margin-bottom:10px;color:var(--gold-bright);font-size:.95rem;font-weight:500}
-.hero-title{margin:0 0 12px;font-family:var(--font-display);font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.25;color:#fff;font-weight:700}
-.hero-lead{margin:0 0 24px;max-width:54ch;color:var(--ink);font-size:1rem;line-height:1.85}
+.hero-tagline{display:inline-block;margin-bottom:10px;color:var(--gold-bright);font-size:.95rem;font-weight:500;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
+.hero-title{margin:0 0 12px;font-family:var(--font-display);font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.25;color:#fff;font-weight:700;text-shadow:0 3px 16px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.6)}
+.hero-lead{margin:0 0 24px;max-width:54ch;color:var(--ink);font-size:1rem;line-height:1.85;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn-primary-gold{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:12px;background:var(--gold);color:#151310;font-weight:700;font-size:.95rem;border:0;transition:.2s ease}
 .btn-primary-gold:hover{background:var(--gold-bright);transform:translateY(-1px)}
@@ -656,4 +656,3 @@ if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWor
 </script>
 </body>
 </html>
-
