@@ -23,638 +23,297 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 <title>الشرقاط الثقافي الأول</title>
-<style>
-:root{--bg:#111316;--bg-elev:#171a1f;--surface:rgba(255,255,255,.06);--surface-hover:rgba(255,255,255,.12);--border:rgba(255,255,255,.14);--gold:#d9b15f;--gold-bright:#ebd08d;--ink:#f5f2eb;--muted:#cfc8ba;--paper:#fcf8f2;--ink-dark:#1b1917;--line-dark:#e6d6bd;--container:1180px;--font-head:'Amiri','Noto Naskh Arabic',Georgia,serif;--font-display:'Aref Ruqaa','Amiri',serif;--font-body:'IBM Plex Sans Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
-body{margin:0;min-height:100dvh;overflow-x:clip;background:radial-gradient(1100px 520px at 50% -80px,rgba(217,177,95,.12),transparent 70%),linear-gradient(180deg,#13161a 0%,#101215 55%,#0c0e11 100%);color:var(--ink);font:16px/1.9 var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-body.modal-open{overflow:hidden}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-button,input,select{font:inherit}
-button{cursor:pointer}
-:focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px}
-::selection{background:var(--gold);color:#111}
-[hidden]{display:none!important}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.skip-link{position:fixed;z-index:10000;top:10px;right:10px;padding:8px 16px;background:#fff;color:#000;transform:translateY(-160%)}
-.skip-link:focus{transform:none}
-.container{width:min(var(--container),calc(100% - 36px));margin-inline:auto}
-.section{padding-block:44px}
-.section-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:24px}
-.section-title{margin:0;font-family:var(--font-head);font-size:clamp(1.5rem,2.8vw,2rem);color:#fff;font-weight:700}
-.ico{width:1.15em;height:1.15em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.18em}
-.book-mockup{position:relative;display:block;width:100%;height:100%;border-radius:6px 14px 14px 6px;overflow:hidden;box-shadow:0 16px 28px rgba(0,0,0,.65),0 4px 10px rgba(0,0,0,.45);transition:transform .22s ease,box-shadow .22s ease}
-.book-mockup:hover{transform:translateY(-3px);box-shadow:0 20px 34px rgba(0,0,0,.72),0 6px 14px rgba(0,0,0,.5)}
-.book-mockup img{width:100%;height:100%;object-fit:cover;display:block}
-.book-mockup::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.52) 0%,rgba(255,255,255,.14) 4.5%,rgba(0,0,0,.22) 9%,transparent 17%,rgba(255,255,255,.06) 86%,rgba(0,0,0,.34) 100%),linear-gradient(180deg,rgba(255,255,255,.12) 0%,transparent 7%,transparent 91%,rgba(0,0,0,.42) 100%);z-index:2}
-.book-mockup::after{content:"";position:absolute;top:0;right:0;bottom:0;width:8px;background:linear-gradient(90deg,rgba(255,255,255,.16),rgba(0,0,0,.55));pointer-events:none;z-index:3}
-.site-header{position:sticky;top:0;z-index:100;background:rgba(16,18,21,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px;position:relative}
-.brand{display:inline-flex;align-items:center;gap:10px}
-.brand-badge{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-family:var(--font-display);font-size:1.25rem;color:var(--gold-bright);background:rgba(217,177,95,.08)}
-.brand-name{font-family:var(--font-head);font-size:1.2rem;font-weight:700;color:#fff}
-.nav-pills{display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none;padding-block:4px}
-.nav-pills::-webkit-scrollbar{display:none}
-.pill{display:inline-flex;align-items:center;justify-content:center;padding:7px 15px;border-radius:999px;background:var(--surface);border:1px solid var(--border);color:var(--ink);font-size:.88rem;font-weight:500;white-space:nowrap;transition:.2s ease}
-.pill:hover{background:var(--surface-hover);border-color:rgba(217,177,95,.5);color:var(--gold-bright)}
-.pill-gold{background:var(--gold);border-color:var(--gold);color:#161411;font-weight:700}
-.pill-gold:hover{background:var(--gold-bright);border-color:var(--gold-bright);color:#111}
-.menu-toggle{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:#fff}
-.hero{position:relative;min-height:min(82dvh,720px);display:grid;align-items:center;overflow:hidden;border-bottom:1px solid var(--border)}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(1) contrast(1.04) saturate(1.05)}
-.hero-scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,14,17,.14) 0%,rgba(12,14,17,.04) 45%,rgba(12,14,17,.5) 100%),linear-gradient(90deg,rgba(12,14,17,.04) 0%,rgba(12,14,17,.34) 100%)}
-.hero-content{position:relative;z-index:2;max-width:700px;padding-block:48px}
-.hero-tagline{display:inline-block;margin-bottom:10px;color:var(--gold-bright);font-size:.95rem;font-weight:500;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
-.hero-title{margin:0 0 12px;font-family:var(--font-display);font-size:clamp(2.6rem,7vw,4.4rem);line-height:1.25;color:#fff;font-weight:700;text-shadow:0 3px 16px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.6)}
-.hero-lead{margin:0 0 24px;max-width:54ch;color:var(--ink);font-size:1rem;line-height:1.85;text-shadow:0 2px 10px rgba(0,0,0,.85),0 0 2px rgba(0,0,0,.6)}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.btn-primary-gold{display:inline-flex;align-items:center;gap:8px;padding:11px 22px;border-radius:12px;background:var(--gold);color:#151310;font-weight:700;font-size:.95rem;border:0;transition:.2s ease}
-.btn-primary-gold:hover{background:var(--gold-bright);transform:translateY(-1px)}
-.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;background:rgba(17,19,22,.65);color:#fff;border:1px solid rgba(255,255,255,.28);font-weight:500;font-size:.95rem;backdrop-filter:blur(6px);transition:.2s ease}
-.btn-ghost:hover{border-color:var(--gold);color:var(--gold-bright)}
-.hero-quote-strip{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.14);background:rgba(12,14,17,.72);backdrop-filter:blur(8px);padding-block:14px}
-.hero-quote-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.9rem}
-.hero-quote-main{color:var(--gold-bright);font-family:var(--font-head);font-size:1.08rem;font-weight:700}
-.hero-quote-sub{color:var(--muted);font-size:.85rem}
-.ticker{border-bottom:1px solid var(--border);background:var(--bg-elev);padding-block:9px;overflow:hidden}
-.marquee{overflow:hidden;direction:ltr;white-space:nowrap}
-.marquee span{display:inline-block;direction:rtl;font-family:var(--font-head);font-size:1.05rem;color:var(--gold-bright);animation:marquee 30s linear infinite}
-.marquee:hover span{animation-play-state:paused}
-@keyframes marquee{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
-.inter-banner{padding-block:18px}
-.inter-logo{max-width:440px;margin:0 auto}
-.inter-logo img{width:100%;height:auto;border-radius:14px;-webkit-mask-image:radial-gradient(ellipse 74% 74% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 74% 74% at 50% 50%,#000 58%,transparent 100%)}
-.artwork-card{background:transparent;border:0;border-radius:0;padding:8px 0;max-width:960px;margin:0 auto}
-.artwork-card .book-mockup{border-radius:8px 16px 16px 8px}
-.tools-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 36px}
-.panel{background:transparent;border:0;border-radius:0;padding:8px 0}
-.panel h2{display:inline-flex;align-items:center;gap:8px;margin:0 0 6px;font-family:var(--font-head);font-size:1.45rem;color:#fff}
-.panel h2 .ico{color:var(--gold)}
-.panel-sub{margin:0 0 14px;color:var(--muted);font-size:.9rem}
-.quran-select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--ink)}
-.quran-select option{background:var(--bg-elev);color:var(--ink)}
-.quran-audio-wrap{margin-top:12px;display:none}
-.quran-audio-wrap.active{display:block}
-.quran-now-playing{color:var(--gold-bright);font-size:.9rem;font-weight:700;margin-bottom:8px}
-.quran-audio-wrap audio{width:100%;height:38px}
-.daily-date{margin:0 0 12px;color:var(--gold-bright);font-size:.86rem}
-.daily-frame{display:none;width:100%;height:340px;margin-top:14px;border-radius:10px;border:1px solid var(--border);background:#fff}
-.search-box{display:flex;align-items:center;gap:10px;width:min(360px,100%);padding:8px 14px;border-radius:999px;background:var(--bg-elev);border:1px solid var(--border)}
-.search-box .ico{color:var(--gold)}
-.search-box input{width:100%;border:0;outline:none;background:transparent;color:#fff;font-size:.92rem}
-.search-box input::placeholder{color:var(--muted)}
-.search-status{min-height:20px;margin:0 0 14px;color:var(--gold-bright);font-size:.85rem}
-.cards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px}
-.card{display:flex;flex-direction:column;align-items:flex-start;background:transparent;border:0;border-radius:0;padding:10px 0;transition:.2s ease}
-.card:hover{transform:none}
-.card:hover h3{color:var(--gold-bright)}
-.card-featured{grid-column:1/-1}
-.card-ico{color:var(--gold);margin-bottom:8px}
-.card-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8}
-.card h3{margin:0 0 6px;font-family:var(--font-head);font-size:1.35rem;color:#fff;transition:color .2s ease}
-.card p{margin:0 0 12px;color:var(--muted);font-size:.9rem;line-height:1.8}
-.text-link{margin-top:auto;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:0;color:var(--gold-bright);font-weight:700;font-size:.9rem}
-.text-link:hover{color:#fff}
-.text-link[aria-disabled="true"]{opacity:.45;cursor:not-allowed}
-.covers-strip{display:flex;gap:18px;width:100%;margin:10px 0 12px;padding:8px 4px 20px;overflow-x:auto;scroll-snap-type:x proximity}
-.covers-strip a{position:relative;flex:0 0 112px;height:162px;scroll-snap-align:start;display:block}
-.new-badge{position:absolute;top:8px;right:8px;padding:1px 7px;border-radius:6px;background:var(--gold);color:#141210;font-size:.7rem;font-weight:700;z-index:4;box-shadow:0 2px 6px rgba(0,0,0,.45)}
-.swipe-hint{margin:0 0 8px;color:var(--gold-bright);font-size:.8rem;font-weight:700}
-.no-results{display:none;padding:18px 0;color:var(--gold-bright)}
-.poem-box{background:transparent;border:0;border-radius:0;padding:12px 0;max-width:860px;margin:0 auto}
-.poem-title{margin:0 0 12px;font-family:var(--font-head);font-size:1.55rem;color:#fff}
-.verse{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.08);font-family:var(--font-head);font-size:1.12rem;color:var(--gold-bright)}
-.verse:last-of-type{border-bottom:0}
-.verse span:first-child{text-align:left}
-.verse span:last-child{text-align:right}
-.poem-sign{margin-top:12px;color:var(--muted);font-size:.9rem}
-.books-poem{width:100%;max-width:860px;margin:22px auto 0;padding:16px 4px 6px;border-top:1px solid var(--border)}
-.books-poem .poem-title{text-align:center;color:var(--gold-bright);font-size:1.5rem}
-.books-poem .poem-sign{text-align:center;font-size:.85rem}
-.bottom-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px 36px}
-.pledge{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;font-size:.88rem;color:var(--muted);cursor:pointer}
-.pledge input{flex:0 0 18px;width:18px;height:18px;margin-top:4px;accent-color:var(--gold)}
-.share-btns{display:flex;flex-wrap:wrap;gap:14px}
-.site-footer{border-top:1px solid var(--border);background:#0c0e11;padding-block:26px}
-.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
-.footer-brand{font-family:var(--font-head);font-size:1.25rem;font-weight:700;color:#fff}
-.footer-note{margin:4px 0 0;color:var(--muted);font-size:.84rem}
-.footer-links{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:.9rem}
-.footer-links a:hover{color:var(--gold-bright)}
-.back-to-top{position:fixed;z-index:80;left:18px;bottom:18px;width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--bg-elev);color:var(--gold-bright);display:grid;place-items:center;opacity:0;visibility:hidden;transition:.2s}
-.back-to-top.visible{opacity:1;visibility:visible}
-.toast{position:fixed;z-index:2000;right:50%;bottom:20px;max-width:calc(100% - 32px);padding:10px 18px;border-radius:10px;background:#1f2329;color:var(--gold-bright);border:1px solid var(--border);font-size:.88rem;text-align:center;transform:translate(50%,16px);opacity:0;visibility:hidden;transition:.25s}
-.toast.visible{transform:translate(50%,0);opacity:1;visibility:visible}
-.modal{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;padding:16px;background:rgba(8,10,13,.82)}
-.modal-panel{width:min(760px,100%);max-height:min(88dvh,900px);overflow:auto;border-radius:16px;background:var(--paper);color:var(--ink-dark)}
-.modal-full{padding:0;place-items:stretch}
-.modal-full .modal-panel{width:100%;max-width:none;height:100dvh;max-height:none;border-radius:0}
-.modal-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:var(--paper);border-bottom:1px solid var(--line-dark)}
-.modal-head h2{margin:0;font-family:var(--font-head);font-size:1.4rem}
-.modal-close{width:40px;height:40px;border:0;background:transparent;color:var(--ink-dark);display:grid;place-items:center}
-.modal-body{padding:20px}
-.mt{margin-top:14px}
-.video-frame{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;background:#111}
-.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-block:8px}
-.gallery-item{aspect-ratio:3/4;padding:0;overflow:visible;border:0;border-radius:0;background:transparent}
-.lightbox-panel{position:relative;width:min(1040px,100%);overflow:hidden}
-.lightbox-image{width:100%;max-height:62dvh;object-fit:contain;background:#111316}
-.about-layout{display:grid;grid-template-columns:100px 1fr;gap:18px;align-items:start}
-.about-avatar{width:100px;height:100px;border-radius:12px;object-fit:cover}
-.share-bar{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:12px;background:var(--paper);border-top:1px solid var(--line-dark)}
-.share-bar .text-link{color:var(--ink-dark)}
-.fb-note{margin:10px 0;font-size:.88rem;line-height:1.8}
-.share-hint{padding:0 14px 14px;text-align:center;font-size:.84rem;background:var(--paper);color:#4a433b}
-.img-menu{position:absolute;z-index:5;left:50%;top:38%;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:8px;padding:14px 18px;border-radius:12px;background:var(--ink-dark)}
-@media (max-width:960px){.tools-grid,.bottom-grid{grid-template-columns:1fr}.cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:780px){.menu-toggle{display:grid;place-items:center}.nav-pills{position:absolute;top:100%;right:0;left:0;display:none;flex-direction:column;align-items:stretch;padding:12px 18px 16px;background:#121519;border-bottom:1px solid var(--border)}.nav-pills.open{display:flex}.pill{justify-content:flex-start;border-radius:10px}.hero{min-height:74dvh}.verse{grid-template-columns:1fr;gap:2px}.verse span:first-child,.verse span:last-child{text-align:right}}
-@media (max-width:520px){.cards-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.about-layout{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marquee span{animation:none}}
-</style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3VZQSDZNC7"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-3VZQSDZNC7');</script>
 </head>
 <body>
 <a class="skip-link" href="#main">انتقل إلى المحتوى الرئيسي</a>
 <header class="site-header">
-<div class="container nav-wrap">
-<a class="brand" href="#home" aria-label="الشرقاط الثقافي الأول - الصفحة الرئيسية">
-<span class="brand-badge" aria-hidden="true">ش</span>
-<span class="brand-name">الشرقاط</span>
-</a>
-<button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح قائمة التنقل" aria-expanded="false" aria-controls="navPills">
-<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-</button>
-<nav class="nav-pills" id="navPills" aria-label="القائمة الرئيسية">
-<a class="pill" href="#home">الرئيسية</a>
-<a class="pill" href="#library">الأقسام</a>
-<a class="pill" href="#" data-open="religiousModal">الصور الدينية</a>
-<a class="pill" href="scholars.html">علماء الشرقاط</a>
-<a class="pill" href="tv.html">التلفزيون</a>
-<a class="pill" href="book.html">المؤلفات</a>
-<a class="pill" href="apps.html">التطبيقات</a>
-<a class="pill pill-gold" href="#shareSite">شارك الموقع</a>
-</nav>
-</div>
+  <div class="container nav-wrap">
+    <a class="brand" href="#home" aria-label="الشرقاط الثقافي الأول - الصفحة الرئيسية">
+      <span class="brand-badge" aria-hidden="true">ش</span>
+      <span class="brand-name">الشرقاط</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح قائمة التنقل" aria-expanded="false" aria-controls="navPills">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="nav-pills" id="navPills" aria-label="القائمة الرئيسية">
+      <a class="pill" href="#home">الرئيسية</a>
+      <a class="pill" href="#library">الأقسام</a>
+      <a class="pill" href="#" data-open="religiousModal">الصور الدينية</a>
+      <a class="pill" href="scholars.html">علماء الشرقاط</a>
+      <a class="pill" href="tv.html">التلفزيون</a>
+      <a class="pill" href="book.html">المؤلفات</a>
+      <a class="pill" href="apps.html">التطبيقات</a>
+      <a class="pill pill-gold" href="#shareSite">شارك الموقع</a>
+    </nav>
+  </div>
 </header>
+
 <main id="main">
-<section class="hero" id="home" aria-labelledby="heroTitle">
-<img class="hero-bg" src="welcome.gif" alt="مدخل مدينة الشرقاط — موقع الشرقاط الثقافي الأول" width="1200" height="700" fetchpriority="high" decoding="async">
-<div class="hero-scrim" aria-hidden="true"></div>
-<div class="container hero-content">
-<span class="hero-tagline">من أرض تسكن الذاكرة · الشرقاط الثقافي الأول</span>
-<h1 class="hero-title" id="heroTitle">الشرقاط</h1>
-<p class="hero-lead">المؤلفات والمقالات والصور والقرآن الكريم والقنوات المرئية في مكان واحد.</p>
-<div class="hero-actions">
-<a class="btn-primary-gold" href="#library">اكتشف الأقسام ←</a>
-<a class="btn-ghost" href="#" data-open="galleryModal">معرض الصور</a>
-<button class="btn-ghost" type="button" data-open="aboutModal">من نحن اضغط هنا</button>
-</div>
-</div>
-<div class="hero-quote-strip">
-<div class="container hero-quote-inner">
-<span class="hero-quote-main">«الشرقاط حكاية وذاكرة وانتماء»</span>
-<span class="hero-quote-sub">ذاكرة المكان · جمال التفاصيل · إشراف محمد علي أحمد الحطاب الجبوري</span>
-</div>
-</div>
-</section>
-<div class="ticker" role="region" aria-label="ذكر ودعاء">
-<div class="container">
-<div class="marquee">
-<span>سبحان الله · الحمد لله · لا إله إلا الله · الله أكبر · الحمد لله حمدًا كثيرًا طيبًا مباركًا فيه حمدًا دائمًا أبدًا · اللهم صلِّ على محمد وعلى آل محمد · أستغفر الله · سبحان الله وبحمده · سبحان الله العظيم</span>
-</div>
-</div>
-</div>
-<section class="section" aria-label="القرآن الكريم وحديث اليوم">
-<div class="container tools-grid">
-<div class="panel" id="quran">
-<h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>القرآن الكريم</h2>
-<p class="panel-sub">استمع إلى القرآن الكريم بصوت الشيخ عبد الباسط عبد الصمد رحمه الله</p>
-<select id="surahSelect" class="quran-select" aria-label="اختر السورة"><option value="">اختر السورة...</option></select>
-<div class="quran-audio-wrap" id="quranAudioWrap">
-<div class="quran-now-playing" id="quranNowPlaying"></div>
-<audio id="quranAudio" controls preload="none"></audio>
-</div>
-</div>
-<div class="panel" id="daily">
-<h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2V5z"/><path d="M8 9h7M8 13h7"/></svg>أقرأ أحاديث نبوية</h2>
-<p class="daily-date" id="dailyDate"></p>
-<a class="text-link" id="dailyLink" href="daily.pdf" target="_blank" rel="noopener noreferrer">افتح الملف ←</a>
-<iframe class="daily-frame" id="dailyFrame" title="ملف اليوم" loading="lazy"></iframe>
-</div>
-</div>
-</section>
-<div class="inter-banner" aria-label="شعار الموقع">
-<div class="container">
-<figure class="inter-logo">
-<img src="Website.gif" alt="لا إله إلا الله محمد رسول الله — موقع الشرقاط الثقافي الأول" width="1236" height="1545" loading="lazy" decoding="async">
-</figure>
-</div>
-</div>
-<section class="section" id="library" aria-label="الأقسام الثقافية">
-<div class="container">
-<div class="section-head">
-<h2 class="section-title">الأقسام الثقافية</h2>
-<label class="search-box">
-<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-<input id="siteSearch" type="search" placeholder="ابحث في أقسام الموقع..." autocomplete="off" aria-label="ابحث في محتويات الموقع">
-</label>
-</div>
-<p class="search-status" id="searchStatus" aria-live="polite"></p>
-<div class="cards-grid" id="contentGrid">
-<article class="card card-featured" data-search="الكتب المؤلفات كتاب الرجل المرأة عشرة العمر بلاد الرافدين ديوان شعر قصائد book">
-<div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg></div>
-<h3>المكتبة والمؤلفات</h3>
-<div class="covers-strip" id="coversStrip" hidden></div>
-<p class="swipe-hint" id="swipeHint" hidden>← اسحب لمزيد من الكتب</p>
-<p>تصفّح الكتب والدواوين والروايات والمؤلفات المنشورة.</p>
-<a class="text-link" href="book.html">تصفّح المؤلفات ←</a>
-<div class="poem-box books-poem">
-<h2 class="poem-title">الشَّرقَاط</h2>
-<div class="verse"><span>أَبكِي عَلَى عَهدٍ مَضَى وَهُوَ مُزهِرٌ</span><span>وَأَندُبُ مَجدًا كَانَ لِلدَّهرِ مَطلَعَا</span></div>
-<div class="verse"><span>زَمَانٌ بِهِ كَانَت شِيَمٌ وَفَضَائِلٌ</span><span>تُضِيءُ دُرُوبَ المَجدِ نُورًا مُشَعشِعَا</span></div>
-<div class="verse"><span>وَتَبقَى لَنَا فِي كُلِّ حِينٍ بَقِيَّةٌ</span><span>تُحيِي بِذِكرِ الطِّيبِ قَلبًا وَمَسمَعَا</span></div>
-<div class="poem-sign">مُحَمَّد عَلِيّ أَحمَد الحَطَّاب الجَبُورِيّ</div>
-</div>
-</article>
-<article class="card" data-search="الشرقاط المدينة العراق تاريخ تراث shirqat">
-<div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div>
-<h3>الشرقاط</h3>
-<p>نبذة عن الشرقاط: تاريخها وملامحها وموروثها الثقافي والاجتماعي.</p>
-<a class="text-link" href="shirqat.html">اقرأ عن الشرقاط ←</a>
-</article>
-<article class="card" data-search="علماء الشرقاط رحمهم الله ملا مرعي هايس الفقه الدين ulama scholars">
-<div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h12M6 10h12"/></svg></div>
-<h3>سيرة بعض علماء الدين في الشرقاط</h3>
-<p>سِيَر عطرة وأعلام، وتوثيق لتاريخ علماء الشرقاط الأجلّاء رحمهم الله.</p>
-<a class="text-link" href="scholars.html">تصفّح سِيَر العلماء ←</a>
-</article>
-<article class="card" data-search="مقالات وبرامج مدونة ووردبريس wordpress تدوينات">
-<div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></div>
-<h3>المقالات والمدونة</h3>
-<p>مقالات وتدوينات ثقافية جديدة على المدونة.</p>
-<a class="text-link" href="https://baramjak2.wordpress.com" target="_blank" rel="noopener noreferrer">اضغط هنا لمعاينة المدونة ←</a>
-</article>
-<article class="card" data-search="تألم قلبي قصيدة دعاء مدونة ووردبريس">
-<div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
-<h3>تألم قلبي</h3>
-<p>أبيات ودعاء من المدونة.</p>
-<a class="text-link" href="https://baramjak2.wordpress.com/2026/12/03/%d8%aa%d8%a3%d9%84%d9%85-%d9%82%d9%84%d8%a8%d9%8a/" target="_blank" rel="noopener noreferrer">اقرأ القصيدة ←</a>
-</article>
-<article class="card" data-search="الجد عقاب عگاب اوكاب okab الأجداد العائلة">
-<div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div>
-<h3>الجد عگاب رحمه الله</h3>
-<p>نافذة على الذاكرة العائلية وسيرة الأجداد، بما فيها من مواقف ودروس.</p>
-<a class="text-link" href="okab.html">اقرأ سيرة الجد ←</a>
-</article>
-<article class="card" data-search="الشيخ شلاش رحمه الله shelash قصة تاريخ سيرة">
-<div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.5a3 3 0 0 1 0 5.5M18 14.5c1.8.8 3 2.6 3 5.5"/></svg></div>
-<h3>قصص رجال طيّبي الذكر</h3>
-<p>حكايات وسِيَر محلية تستحق أن تبقى في الذاكرة وتتناقلها الأجيال.</p>
-<a class="text-link" href="shelash.html">اقرأ القصص ←</a>
-</article>
-<article class="card" data-search="الأذكار والأدعية duaa">
-<div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></div>
-<h3>الأذكار والأدعية</h3>
-<p>أذكار يومية وأدعية مأثورة.</p>
-<a class="text-link" href="duaa.html">افتح الأذكار ←</a>
-</article>
-<article class="card" data-search="التلفزيون بث مباشر قناة فيديو يوتيوب رياضة افلام مسلسلات tv">
-<div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-<h3>شاهد القنوات الرياضية</h3>
-<p>تابع القنوات الرياضية والأفلام والمسلسلات والمحتوى المرئي.</p>
-<a class="text-link" href="tv.html">شاهد القنوات ←</a>
-</article>
-<article class="card" data-search="القناة المرئية فيديو يوتيوب youtube قناة الشرقاط الثقافي">
-<div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-<h3>القناة المرئية</h3>
-<p>شاهد الفيديوهات المنشورة على قناة الشرقاط الثقافي من مكان واحد.</p>
-<button class="text-link" type="button" data-open="videoModal">شاهد الفيديوهات ←</button>
-</article>
-<article class="card" data-search="التطبيقات برامج الكمبيوتر الذكاء الاصطناعي apps">
-<div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
-<h3>قسم التطبيقات</h3>
-<p>تصفّح التطبيقات وبرامج الكمبيوتر وأدوات الذكاء الاصطناعي.</p>
-<a class="text-link" href="apps.html">تصفّح التطبيقات ←</a>
-</article>
-<article class="card" data-search="صور دينية اسلامية خلفيات اذكار ادعية religious">
-<div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg></div>
-<h3>صور دينية</h3>
-<p>مجموعة من الصور والبطاقات الدينية والأذكار — حمّلها أو شاركها.</p>
-<button class="text-link" type="button" data-open="religiousModal">افتح الصور الدينية ←</button>
-</article>
-<article class="card" data-search="معرض الصور صور فوتوغرافية gallery photos ذاكرة">
-<div class="card-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg></div>
-<h3>معرض الصور</h3>
-<p>صور ولقطات وتاريخ مصوَّر من مدينة الشرقاط.</p>
-<button class="text-link" type="button" data-open="galleryModal">افتح المعرض ←</button>
-</article>
-</div>
-<div class="no-results" id="noResults" role="status">لم نعثر على نتائج مطابقة. جرّب كلمات أخرى.</div>
-</div>
-</section>
-<div class="inter-banner" aria-label="الصلاة على النبي">
-<div class="container">
-<figure class="inter-logo">
-<img src="salat.gif" alt="اللهم صل وسلم وبارك على نبينا محمد" loading="lazy" decoding="async">
-</figure>
-</div>
-</div>
-<section class="section" id="dijlahSection" aria-label="لوحة دجلة — الشرقاط">
-<div class="container">
-<figure class="artwork-card">
-<div class="book-mockup">
-<img src="dijlah.png" alt="لوحة قصيدة الشرقاط على ضفاف دجلة بقلم محمد علي أحمد الحطاب" width="1200" height="640" loading="lazy" decoding="async">
-</div>
-<figcaption class="sr-only">أَأَبْكِي عَلَى عَهْدٍ تَوَلَّى نَعِيمُهُ، زَمَانٌ بِهِ كَانَتْ نُفُوسٌ كَرِيمَةْ، وَيَبْقَى لَنَا فِي كُلِّ حِينٍ بَقِيَّةْ. وَأَنْدُبُ مَجْدًا كَانَ كَالشَّمْسِ ضَاحِيًا، تُحِبُّ الْعُلَا وَالْجُودَ وَالْفَضْلَ هَادِيًا، تُحْيِي بِذِكْرِ الطَّيِّبِ قَلْبًا وَرَاوِيًا. الشرقاط — محمد علي أحمد الحطاب.</figcaption>
-</figure>
-</div>
-</section>
-<section class="section" aria-label="الشرقاط وقصيدة حبيبتي الشرقاط">
-<div class="container">
-<figure class="artwork-card" style="margin-bottom:28px">
-<div class="book-mockup">
-<img src="al-shirqat.png" alt="الشرقاط — قصيدة وتوثيق بقلم محمد علي أحمد الحطاب" width="1200" height="760" loading="lazy" decoding="async">
-</div>
-<figcaption class="sr-only">يا موطنَ المجدِ يا فجرًا نَلُوذُ بِهِ، وَيا حكايةَ عزٍّ صاغَها الزمنُ. فيكِ الحضارةُ والأمجادُ راسخةٌ، وفي ثراكِ عبيرُ المجدِ والوطنِ. مهما ابتعدنا تبقى الرُّوحُ عائدةً، إليكِ يا موطنًا في القلبِ يَسْكُنُ. محمد علي أحمد الحطاب.</figcaption>
-</figure>
-<div class="poem-box">
-<h2 class="poem-title">حَبِيبَتِي الشَّرْقَاطُ</h2>
-<div class="verse"><span>عَرِّجْ عَلَى الدَّارِ وَالتَّارِيخُ يَكْتَتِبُ</span><span>شَرْقَاطُ حُبِّي إِذْ تَعْلُو بِهَا الرُّتَبُ</span></div>
-<div class="verse"><span>مَدِينَةٌ حَاكَتِ الأَمْجَادَ غَالِيَةً</span><span>وَصَاغَهَا مِنْ دِمَاءِ الأَكْرَمِينَ نَسَبُ</span></div>
-<div class="verse"><span>يَا دِجْلَةَ الخَيْرِ صِفْ لِلنَّاسِ قِصَّتَهُمْ</span><span>كَيْفَ التَّآلُفُ فِيهَا صَانَهُ الأَدَبُ</span></div>
-<div class="verse"><span>قَوْمٌ إِذَا نَزَلَ الضَّيْفُ الغَرِيبُ بِهِمْ</span><span>طَابَ المَبِيتُ وَزَالَ الهَمُّ وَالتَّعَبُ</span></div>
-<div class="verse"><span>مَا حَاجَةُ الرَّكْبِ لِلْمَأْوَى بِسَاحَتِهِمْ</span><span>وَكُلُّ بَيْتٍ لِقِرَى الأَضْيَافِ يَنْتَصِبُ</span></div>
-<div class="verse"><span>أَبْوَابُهُمْ شُرِعَتْ لِلْجُودِ مَأْثُرَةً</span><span>كَأَنَّ أَرْحَامَهُمْ بِالفَضْلِ تَقْتَرِبُ</span></div>
-<div class="verse"><span>شُيُوخُهُمْ فِي مَقَامِ العِزِّ أَنْجُمُنَا</span><span>وَمِنْ سَنَاهُمْ مَعَانِي الخَيْرِ تَكْتَسِبُ</span></div>
-<div class="verse"><span>تَقْفُو القُرَى أَثَرَ الأُخْرَى بِمَحَبَّتِهَا</span><span>نَسِيجُ حُبٍّ بِنُورِ العَيْنِ يَنْسَكِبُ</span></div>
-<div class="verse"><span>يَا فَاخِراً بِرِجَالٍ طَابَ ذِكْرُهُمُ</span><span>هَذِي الشَّرْقَاطُ تَاجٌ صَاغَهُ الذَّهَبُ</span></div>
-<div class="verse"><span>فَاللهُ يَكْلَأُ أَهْلِيهَا وَيَحْفَظُهُمْ</span><span>مَا دَامَ يَلْهَجُ فِي دَعَوَاتِهِ العَرَبُ</span></div>
-<div class="poem-sign">م.ع.الحطاب</div>
-</div>
-</div>
-</section>
-<div class="inter-banner" aria-label="ذكر الله">
-<div class="container">
-<figure class="inter-logo">
-<img src="zikr.gif" alt="ألا بذكر الله تطمئن القلوب — سبحان الله والحمد لله ولا إله إلا الله والله أكبر" width="896" height="1200" loading="lazy" decoding="async">
-</figure>
-</div>
-</div>
-<section class="section" id="baajaSection" aria-label="لوحة بعاجة">
-<div class="container">
-<figure class="artwork-card">
-<div class="book-mockup">
-<img src="baaja.png" alt="لوحة بعاجة: تغيّرت تلك الديار وشاب من قهر الزمان بهاؤها وجمالها" width="1200" height="640" loading="lazy" decoding="async">
-</div>
-<figcaption class="sr-only">تَغَيَّرَتْ تِلْكَ الدِّيَارُ، وَشَابَ مِنْ قَهْرِ الزَّمَانِ بَهَاؤُهَا وَجَمَالُهَا. فَنَظَرْتُ وَالأَحْزَانُ تَقْطَعُ مُهْجَتِي، فَصَرَخْتُ: أَنَّى هَكَذَا تَبَدَّلَ حَالُهَا؟ وَذَوَى بَهَاءُ الأَمْسِ فِي أَرْجَائِهَا، وَغَدَتْ مَعَالِمُهَا تُثِيرُ سُؤَالَهَا. وَكَأَنَّنِي أَمْشِي بِهَا مُتَحَسِّرًا، أَبْكِي الزَّمَانَ وَأَسْتَعِيدُ خَيَالَهَا. محمد علي أحمد الحطاب.</figcaption>
-</figure>
-</div>
-</section>
-<div class="inter-banner" aria-label="الصلوات الإبراهيمية">
-<div class="container">
-<figure class="inter-logo">
-<img src="ibrahimia.gif" alt="الصلوات الإبراهيمية — اللهم صل على محمد وعلى آل محمد" loading="lazy" decoding="async">
-</figure>
-</div>
-</div>
-<section class="section" aria-label="إرسال مؤلف ومشاركة الموقع">
-<div class="container bottom-grid">
-<div class="panel">
-<h2>أرسل كتابك أو روايتك</h2>
-<p class="panel-sub">هل لديك كتاب أو رواية؟ أرسلها بصيغة PDF عبر البريد الإلكتروني لنراجعها وننشرها باسمك في صفحة المؤلفات.</p>
-<label class="pledge" for="pledgeBook">
-<input type="checkbox" id="pledgeBook">
-<span><strong>تعهّد:</strong> أُقرّ بأنني مؤلف المحتوى الذي أرسله (كتاب، رواية، نص أو صور) و مالك حقوقه كاملة، وأتحمّل المسؤولية القانونية عنه، وأوافق على نشره في الموقع باسمي.</span>
-</label>
-<a class="text-link" id="bookLink" href="sendbook.html">أرسل كتابك عبر البريد ←</a>
-</div>
-<div class="panel" id="shareSite">
-<h2>شارك الموقع مع أصدقائك</h2>
-<p class="panel-sub">ساهم في نشر الموقع بمشاركته مع اصدقائك.</p>
-<div class="share-btns">
-<button class="text-link" id="siteShareBtn" type="button">↗ شارك الموقع</button>
-<button class="text-link" id="siteWa" type="button" hidden>واتساب</button>
-<button class="text-link" id="siteMs" type="button" hidden>فيس بوك اواختار المشاركة</button>
-<button class="text-link" id="siteCp" type="button">نسخ الرابط</button>
-</div>
-</div>
-</div>
-</section>
+  <section class="hero" id="home" aria-labelledby="heroTitle">
+    <img class="hero-bg" src="welcome.gif" alt="مدخل مدينة الشرقاط — موقع الشرقاط الثقافي الأول" width="1200" height="700" fetchpriority="high" decoding="async">
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <span class="hero-tagline">من أرض تسكن الذاكرة · الشرقاط الثقافي الأول</span>
+      <h1 class="hero-title" id="heroTitle">الشرقاط</h1>
+      <p class="hero-lead">المؤلفات والمقالات والصور والقرآن الكريم والقنوات المرئية في مكان واحد.</p>
+      <div class="hero-actions">
+        <a class="btn-primary-gold" href="#library">اكتشف الأقسام ←</a>
+        <a class="btn-ghost" href="#" data-open="galleryModal">معرض الصور</a>
+        <button class="btn-ghost" type="button" data-open="aboutModal">من نحن اضغط هنا</button>
+      </div>
+    </div>
+    <div class="hero-quote-strip">
+      <div class="container hero-quote-inner">
+        <span class="hero-quote-main">«الشرقاط حكاية وذاكرة وانتماء»</span>
+        <span class="hero-quote-sub">ذاكرة المكان · جمال التفاصيل · إشراف محمد علي أحمد الحطاب الجبوري</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" role="region" aria-label="ذكر ودعاء">
+    <div class="container">
+      <div class="marquee">
+        <span>سبحان الله · الحمد لله · لا إله إلا الله · الله أكبر · الحمد لله حمدًا كثيرًا طيبًا مباركًا فيه حمدًا دائمًا أبدًا · اللهم صلِّ على محمد وعلى آل محمد · أستغفر الله · سبحان الله وبحمده · سبحان الله العظيم</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" aria-label="القرآن الكريم وحديث اليوم">
+    <div class="container tools-grid">
+      <div class="panel" id="quran">
+        <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg>القرآن الكريم</h2>
+        <p class="panel-sub">استمع إلى القرآن الكريم بصوت الشيخ عبد الباسط عبد الصمد رحمه الله</p>
+        <select id="surahSelect" class="quran-select" aria-label="اختر السورة"><option value="">اختر السورة...</option></select>
+        <div class="quran-audio-wrap" id="quranAudioWrap">
+          <div class="quran-now-playing" id="quranNowPlaying"></div>
+          <audio id="quranAudio" controls preload="none"></audio>
+        </div>
+      </div>
+      <div class="panel" id="daily">
+        <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13a2 2 0 0 1 2 2v12H6a2 2 0 0 1-2-2V5z"/><path d="M8 9h7M8 13h7"/></svg>أقرأ أحاديث نبوية</h2>
+        <p class="daily-date" id="dailyDate"></p>
+        <a class="text-link" id="dailyLink" href="daily.pdf" target="_blank" rel="noopener noreferrer">افتح الملف ←</a>
+        <iframe class="daily-frame" id="dailyFrame" title="ملف اليوم" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <div class="inter-banner" aria-label="شعار الموقع">
+    <div class="container">
+      <figure class="inter-logo"><img src="Website.gif" alt="لا إله إلا الله محمد رسول الله — موقع الشرقاط الثقافي الأول" width="1236" height="1545" loading="lazy" decoding="async"></figure>
+    </div>
+  </div>
+
+  <section class="section" id="library" aria-label="الأقسام الثقافية">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">الأقسام الثقافية</h2>
+        <label class="search-box">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="siteSearch" type="search" placeholder="ابحث في أقسام الموقع..." autocomplete="off" aria-label="ابحث في محتويات الموقع">
+        </label>
+      </div>
+      <p class="search-status" id="searchStatus" aria-live="polite"></p>
+      <div class="cards-grid" id="contentGrid"></div>
+      <div class="no-results" id="noResults" role="status">لم نعثر على نتائج مطابقة. جرّب كلمات أخرى.</div>
+    </div>
+  </section>
+
+  <div class="inter-banner" aria-label="الصلاة على النبي">
+    <div class="container">
+      <figure class="inter-logo"><img src="salat.gif" alt="اللهم صل وسلم وبارك على نبينا محمد" loading="lazy" decoding="async"></figure>
+    </div>
+  </div>
+
+  <section class="section" id="dijlahSection" aria-label="لوحة دجلة — الشرقاط">
+    <div class="container">
+      <figure class="artwork-card">
+        <div class="book-mockup"><img src="dijlah.png" alt="لوحة قصيدة الشرقاط على ضفاف دجلة بقلم محمد علي أحمد الحطاب" width="1200" height="640" loading="lazy" decoding="async"></div>
+        <figcaption class="sr-only">أَأَبْكِي عَلَى عَهْدٍ تَوَلَّى نَعِيمُهُ، زَمَانٌ بِهِ كَانَتْ نُفُوسٌ كَرِيمَةْ، وَيَبْقَى لَنَا فِي كُلِّ حِينٍ بَقِيَّةْ. وَأَنْدُبُ مَجْدًا كَانَ كَالشَّمْسِ ضَاحِيًا، تُحِبُّ الْعُلَا وَالْجُودَ وَالْفَضْلَ هَادِيًا، تُحْيِي بِذِكْرِ الطَّيِّبِ قَلْبًا وَرَاوِيًا. الشرقاط — محمد علي أحمد الحطاب.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-label="الشرقاط وقصيدة حبيبتي الشرقاط">
+    <div class="container">
+      <figure class="artwork-card" style="margin-bottom:28px">
+        <div class="book-mockup"><img src="al-shirqat.png" alt="الشرقاط — قصيدة وتوثيق بقلم محمد علي أحمد الحطاب" width="1200" height="760" loading="lazy" decoding="async"></div>
+        <figcaption class="sr-only">يا موطنَ المجدِ يا فجرًا نَلُوذُ بِهِ، وَيا حكايةَ عزٍّ صاغَها الزمنُ. فيكِ الحضارةُ والأمجادُ راسخةٌ، وفي ثراكِ عبيرُ المجدِ والوطنِ. مهما ابتعدنا تبقى الرُّوحُ عائدةً، إليكِ يا موطنًا في القلبِ يَسْكُنُ. محمد علي أحمد الحطاب.</figcaption>
+      </figure>
+      <div class="poem-box">
+        <h2 class="poem-title">حَبِيبَتِي الشَّرْقَاطُ</h2>
+        <div class="verse"><span>عَرِّجْ عَلَى الدَّارِ وَالتَّارِيخُ يَكْتَتِبُ</span><span>شَرْقَاطُ حُبِّي إِذْ تَعْلُو بِهَا الرُّتَبُ</span></div>
+        <div class="verse"><span>مَدِينَةٌ حَاكَتِ الأَمْجَادَ غَالِيَةً</span><span>وَصَاغَهَا مِنْ دِمَاءِ الأَكْرَمِينَ نَسَبُ</span></div>
+        <div class="verse"><span>يَا دِجْلَةَ الخَيْرِ صِفْ لِلنَّاسِ قِصَّتَهُمْ</span><span>كَيْفَ التَّآلُفُ فِيهَا صَانَهُ الأَدَبُ</span></div>
+        <div class="verse"><span>قَوْمٌ إِذَا نَزَلَ الضَّيْفُ الغَرِيبُ بِهِمْ</span><span>طَابَ المَبِيتُ وَزَالَ الهَمُّ وَالتَّعَبُ</span></div>
+        <div class="verse"><span>مَا حَاجَةُ الرَّكْبِ لِلْمَأْوَى بِسَاحَتِهِمْ</span><span>وَكُلُّ بَيْتٍ لِقِرَى الأَضْيَافِ يَنْتَصِبُ</span></div>
+        <div class="verse"><span>أَبْوَابُهُمْ شُرِعَتْ لِلْجُودِ مَأْثُرَةً</span><span>كَأَنَّ أَرْحَامَهُمْ بِالفَضْلِ تَقْتَرِبُ</span></div>
+        <div class="verse"><span>شُيُوخُهُمْ فِي مَقَامِ العِزِّ أَنْجُمُنَا</span><span>وَمِنْ سَنَاهُمْ مَعَانِي الخَيْرِ تَكْتَسِبُ</span></div>
+        <div class="verse"><span>تَقْفُو القُرَى أَثَرَ الأُخْرَى بِمَحَبَّتِهَا</span><span>نَسِيجُ حُبٍّ بِنُورِ العَيْنِ يَنْسَكِبُ</span></div>
+        <div class="verse"><span>يَا فَاخِراً بِرِجَالٍ طَابَ ذِكْرُهُمُ</span><span>هَذِي الشَّرْقَاطُ تَاجٌ صَاغَهُ الذَّهَبُ</span></div>
+        <div class="verse"><span>فَاللهُ يَكْلَأُ أَهْلِيهَا وَيَحْفَظُهُمْ</span><span>مَا دَامَ يَلْهَجُ فِي دَعَوَاتِهِ العَرَبُ</span></div>
+        <div class="poem-sign">م.ع.الحطاب</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="inter-banner" aria-label="ذكر الله">
+    <div class="container">
+      <figure class="inter-logo"><img src="zikr.gif" alt="ألا بذكر الله تطمئن القلوب — سبحان الله والحمد لله ولا إله إلا الله والله أكبر" width="896" height="1200" loading="lazy" decoding="async"></figure>
+    </div>
+  </div>
+
+  <section class="section" id="baajaSection" aria-label="لوحة بعاجة">
+    <div class="container">
+      <figure class="artwork-card">
+        <div class="book-mockup"><img src="baaja.png" alt="لوحة بعاجة: تغيّرت تلك الديار وشاب من قهر الزمان بهاؤها وجمالها" width="1200" height="640" loading="lazy" decoding="async"></div>
+        <figcaption class="sr-only">تَغَيَّرَتْ تِلْكَ الدِّيَارُ، وَشَابَ مِنْ قَهْرِ الزَّمَانِ بَهَاؤُهَا وَجَمَالُهَا. فَنَظَرْتُ وَالأَحْزَانُ تَقْطَعُ مُهْجَتِي، فَصَرَخْتُ: أَنَّى هَكَذَا تَبَدَّلَ حَالُهَا؟ وَذَوَى بَهَاءُ الأَمْسِ فِي أَرْجَائِهَا، وَغَدَتْ مَعَالِمُهَا تُثِيرُ سُؤَالَهَا. وَكَأَنَّنِي أَمْشِي بِهَا مُتَحَسِّرًا، أَبْكِي الزَّمَانَ وَأَسْتَعِيدُ خَيَالَهَا. محمد علي أحمد الحطاب.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="inter-banner" aria-label="الصلوات الإبراهيمية">
+    <div class="container">
+      <figure class="inter-logo"><img src="ibrahimia.gif" alt="الصلوات الإبراهيمية — اللهم صل على محمد وعلى آل محمد" loading="lazy" decoding="async"></figure>
+    </div>
+  </div>
+
+  <section class="section" aria-label="إرسال مؤلف ومشاركة الموقع">
+    <div class="container bottom-grid">
+      <div class="panel">
+        <h2>أرسل كتابك أو روايتك</h2>
+        <p class="panel-sub">هل لديك كتاب أو رواية؟ أرسلها بصيغة PDF عبر البريد الإلكتروني لنراجعها وننشرها باسمك في صفحة المؤلفات.</p>
+        <label class="pledge" for="pledgeBook">
+          <input type="checkbox" id="pledgeBook">
+          <span><strong>تعهّد:</strong> أُقرّ بأنني مؤلف المحتوى الذي أرسله (كتاب، رواية، نص أو صور) و مالك حقوقه كاملة، وأتحمّل المسؤولية القانونية عنه، وأوافق على نشره في الموقع باسمي.</span>
+        </label>
+        <a class="text-link" id="bookLink" href="sendbook.html">أرسل كتابك عبر البريد ←</a>
+      </div>
+      <div class="panel" id="shareSite">
+        <h2>شارك الموقع مع أصدقائك</h2>
+        <p class="panel-sub">ساهم في نشر الموقع بمشاركته مع اصدقائك.</p>
+        <div class="share-btns">
+          <button class="text-link" id="siteShareBtn" type="button">↗ شارك الموقع</button>
+          <button class="text-link" id="siteWa" type="button" hidden>واتساب</button>
+          <button class="text-link" id="siteMs" type="button" hidden>فيس بوك اواختار المشاركة</button>
+          <button class="text-link" id="siteCp" type="button">نسخ الرابط</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+
 <footer class="site-footer">
-<div class="container footer-inner">
-<div>
-<a class="footer-brand" href="#home">الشرقاط الثقافي الأول</a>
-<p class="footer-note">إشراف محمد علي أحمد الحطاب الجبوري · جميع الحقوق محفوظة © <span id="year"></span></p>
-</div>
-<nav class="footer-links" aria-label="روابط إضافية">
-<a href="#home">الرئيسية</a>
-<a href="#" data-open="religiousModal">صور دينية</a>
-<a href="scholars.html">علماء الشرقاط</a>
-<a href="book.html">المؤلفات</a>
-<a href="https://baramjak2.wordpress.com" target="_blank" rel="noopener noreferrer">المدونة ↗</a>
-<a id="waFooter" href="#" target="_blank" rel="noopener noreferrer" hidden>راسلنا عبر واتساب ↗</a>
-</nav>
-</div>
+  <div class="container footer-inner">
+    <div>
+      <a class="footer-brand" href="#home">الشرقاط الثقافي الأول</a>
+      <p class="footer-note">إشراف محمد علي أحمد الحطاب الجبوري · جميع الحقوق محفوظة © <span id="year"></span></p>
+    </div>
+    <nav class="footer-links" aria-label="روابط إضافية">
+      <a href="#home">الرئيسية</a>
+      <a href="#" data-open="religiousModal">صور دينية</a>
+      <a href="scholars.html">علماء الشرقاط</a>
+      <a href="book.html">المؤلفات</a>
+      <a href="https://baramjak2.wordpress.com" target="_blank" rel="noopener noreferrer">المدونة ↗</a>
+      <a id="waFooter" href="#" target="_blank" rel="noopener noreferrer" hidden>راسلنا عبر واتساب ↗</a>
+    </nav>
+  </div>
 </footer>
+
 <button class="back-to-top" id="backToTop" type="button" aria-label="العودة إلى أعلى الصفحة">
-<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle" hidden>
-<div class="modal-panel">
-<div class="modal-head">
-<h2 id="videoModalTitle">قناة الشرقاط الثقافي على YouTube</h2>
-<button class="modal-close" type="button" data-close aria-label="إغلاق النافذة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h2 id="videoModalTitle">قناة الشرقاط الثقافي على YouTube</h2>
+      <button class="modal-close" type="button" data-close aria-label="إغلاق النافذة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <iframe class="video-frame" id="youtubeFrame" title="فيديوهات قناة الشرقاط الثقافي" data-src="https://www.youtube.com/embed?listType=playlist&list=UUaCmR_yzL9lKNm7B22ZV-3A" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <p class="mt">إن لم تظهر الفيديوهات، افتح القناة مباشرة على YouTube.</p>
+      <a class="text-link" style="color:var(--ink-dark)" href="https://www.youtube.com/channel/UCaCmR_yzL9lKNm7B22ZV-3A" target="_blank" rel="noopener noreferrer">فتح القناة على YouTube ↗</a>
+    </div>
+  </div>
 </div>
-<div class="modal-body">
-<iframe class="video-frame" id="youtubeFrame" title="فيديوهات قناة الشرقاط الثقافي" data-src="https://www.youtube.com/embed?listType=playlist&list=UUaCmR_yzL9lKNm7B22ZV-3A" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-<p class="mt">إن لم تظهر الفيديوهات، افتح القناة مباشرة على YouTube.</p>
-<a class="text-link" style="color:var(--ink-dark)" href="https://www.youtube.com/channel/UCaCmR_yzL9lKNm7B22ZV-3A" target="_blank" rel="noopener noreferrer">فتح القناة على YouTube ↗</a>
-</div>
-</div>
-</div>
+
 <div class="modal modal-full" id="religiousModal" role="dialog" aria-modal="true" aria-labelledby="religiousModalTitle" hidden>
-<div class="modal-panel">
-<div class="modal-head">
-<h2 id="religiousModalTitle">صور دينية</h2>
-<button class="modal-close" type="button" data-close aria-label="إغلاق النافذة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h2 id="religiousModalTitle">صور دينية</h2>
+      <button class="modal-close" type="button" data-close aria-label="إغلاق النافذة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>اضغط على أي صورة لتكبيرها، ثم حمّلها أو شاركها مجانًا</p>
+      <div class="fb-note" id="fbNote" hidden><strong>تنبيه لزوّار فيسبوك:</strong> متصفح فيسبوك الداخلي لا يسمح بتحميل الصور مباشرة. افتح القائمة العلوية واختر <strong>«فتح في المتصفح»</strong> لتحميلها بسهولة.</div>
+      <div id="religiousStatus" role="status">جارٍ عرض الصور…</div>
+      <div class="gallery-grid mt" id="religiousGrid"></div>
+      <button class="text-link mt" style="color:var(--ink-dark)" id="retryReligious" type="button">إعادة المحاولة ↻</button>
+    </div>
+  </div>
 </div>
-<div class="modal-body">
-<p>اضغط على أي صورة لتكبيرها، ثم حمّلها أو شاركها مجانًا</p>
-<div class="fb-note" id="fbNote" hidden><strong>تنبيه لزوّار فيسبوك:</strong> متصفح فيسبوك الداخلي لا يسمح بتحميل الصور مباشرة. افتح القائمة العلوية واختر <strong>«فتح في المتصفح»</strong> لتحميلها بسهولة.</div>
-<div id="religiousStatus" role="status">جارٍ عرض الصور…</div>
-<div class="gallery-grid mt" id="religiousGrid"></div>
-<button class="text-link mt" style="color:var(--ink-dark)" id="retryReligious" type="button">إعادة المحاولة ↻</button>
-</div>
-</div>
-</div>
+
 <div class="modal modal-full" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle" hidden>
-<div class="modal-panel">
-<div class="modal-head">
-<h2 id="galleryModalTitle">معرض الصور</h2>
-<button class="modal-close" type="button" data-close aria-label="إغلاق النافذة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h2 id="galleryModalTitle">معرض الصور</h2>
+      <button class="modal-close" type="button" data-close aria-label="إغلاق النافذة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <p>اضغط على أي صورة لتكبيرها.</p>
+      <div id="galleryStatus" role="status">جارٍ عرض الصور…</div>
+      <div class="gallery-grid mt" id="galleryGrid"></div>
+      <button class="text-link mt" style="color:var(--ink-dark)" id="retryGallery" type="button">إعادة المحاولة ↻</button>
+    </div>
+  </div>
 </div>
-<div class="modal-body">
-<p>اضغط على أي صورة لتكبيرها.</p>
-<div id="galleryStatus" role="status">جارٍ عرض الصور…</div>
-<div class="gallery-grid mt" id="galleryGrid"></div>
-<button class="text-link mt" style="color:var(--ink-dark)" id="retryGallery" type="button">إعادة المحاولة ↻</button>
-</div>
-</div>
-</div>
+
 <div class="modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
-<div class="modal-panel lightbox-panel">
-<div class="modal-head">
-<h2 id="lightboxTitle">عرض الصورة</h2>
-<button class="modal-close" type="button" data-close aria-label="إغلاق الصورة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="modal-panel lightbox-panel">
+    <div class="modal-head">
+      <h2 id="lightboxTitle">عرض الصورة</h2>
+      <button class="modal-close" type="button" data-close aria-label="إغلاق الصورة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <img class="lightbox-image" id="lightboxImage" alt="">
+    <div class="share-bar" id="shareBar" hidden>
+      <button class="text-link" id="dlBtn" type="button">تحميل</button>
+      <button class="text-link" id="shBtn" type="button">مشاركة</button>
+      <button class="text-link" id="waBtn" type="button" hidden>واتساب</button>
+      <button class="text-link" id="msBtn" type="button" hidden>ماسنجر</button>
+      <button class="text-link" id="cpBtn" type="button">نسخ الرابط</button>
+    </div>
+    <div class="share-hint" id="shareHint" hidden>
+      <p style="margin:0 0 8px">اضغط مطوّلًا على الصورة لحفظها، أو افتح الصفحة في المتصفح الخارجي:</p>
+      <button class="text-link" style="color:var(--ink-dark)" id="extBtn" type="button">فتح في المتصفح وتحميل الصورة</button>
+    </div>
+  </div>
 </div>
-<img class="lightbox-image" id="lightboxImage" alt="">
-<div class="img-menu" id="imgMenu" role="menu" hidden>
-<button class="text-link" id="imgSave" type="button" role="menuitem">حفظ الصورة</button>
-<button class="text-link" id="imgShare" type="button" role="menuitem">مشاركة</button>
-<button class="text-link" id="imgOpen" type="button" role="menuitem">فتح في المتصفح</button>
-</div>
-<div class="share-bar" id="shareBar" hidden>
-<button class="text-link" id="dlBtn" type="button">تحميل</button>
-<button class="text-link" id="shBtn" type="button">مشاركة</button>
-<button class="text-link" id="waBtn" type="button" hidden>واتساب</button>
-<button class="text-link" id="msBtn" type="button" hidden>ماسنجر</button>
-<button class="text-link" id="cpBtn" type="button">نسخ الرابط</button>
-</div>
-<div class="share-hint" id="shareHint" hidden>
-<p style="margin:0 0 8px">اضغط مطوّلًا على الصورة لحفظها، أو افتح الصفحة في المتصفح الخارجي:</p>
-<button class="text-link" style="color:var(--ink-dark)" id="extBtn" type="button">فتح في المتصفح وتحميل الصورة</button>
-</div>
-</div>
-</div>
+
 <div class="modal" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle" hidden>
-<div class="modal-panel">
-<div class="modal-head">
-<h2 id="aboutModalTitle">عن الموقع وصاحبه</h2>
-<button class="modal-close" type="button" data-close aria-label="إغلاق النافذة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h2 id="aboutModalTitle">عن الموقع وصاحبه</h2>
+      <button class="modal-close" type="button" data-close aria-label="إغلاق النافذة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="about-layout">
+        <img class="about-avatar" src="me.jpg" alt="صورة محمد علي أحمد الحطاب الجبوري" width="100" height="100">
+        <div>
+          <h3>أهلًا وسهلًا بك زائرنا الكريم، أنا محمد علي أحمد الحطاب الجبوري</h3>
+          <p>الشرقاط الثقافي الأول موقع ثقافي يهتمّ بتاريخ الشرقاط وتراثها وذاكرتها، ويوثّق قصص أهلها وسِيَرهم وموروثهم المحلي، إلى جانب المؤلفات والمقالات والمحتوى المرئي.</p>
+          <p>فكرة الموقع أن نحفظ الذاكرة الثقافية والاجتماعية ونتيحها لكل قارئ ومهتمّ، لتبقى حكاية المكان حاضرة في ذاكرة الأجيال.</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
-<div class="modal-body">
-<div class="about-layout">
-<img class="about-avatar" src="me.jpg" alt="صورة محمد علي أحمد الحطاب الجبوري" width="100" height="100">
-<div>
-<h3>أهلًا وسهلًا بك زائرنا الكريم، أنا محمد علي أحمد الحطاب الجبوري</h3>
-<p>الشرقاط الثقافي الأول موقع ثقافي يهتمّ بتاريخ الشرقاط وتراثها وذاكرتها، ويوثّق قصص أهلها وسِيَرهم وموروثهم المحلي، إلى جانب المؤلفات والمقالات والمحتوى المرئي.</p>
-<p>فكرة الموقع أن نحفظ الذاكرة الثقافية والاجتماعية ونتيحها لكل قارئ ومهتمّ، لتبقى حكاية المكان حاضرة في ذاكرة الأجيال.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-<script>
-"use strict";
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],setText=(s,t)=>{const e=$(s);if(e)e.textContent=t};
-let toastTimer;
-function showToast(m){const t=$("#toast");if(!t)return;t.textContent=m;t.classList.add("visible");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("visible"),3600)}
-const menuToggle=$("#menuToggle"),navPills=$("#navPills");
-function closeMenu(){navPills.classList.remove("open");menuToggle.setAttribute("aria-expanded","false")}
-menuToggle.addEventListener("click",()=>{const o=navPills.classList.toggle("open");menuToggle.setAttribute("aria-expanded",String(o))});
-$$("#navPills a").forEach(l=>l.addEventListener("click",closeMenu));
-addEventListener("resize",()=>{if(innerWidth>780)closeMenu()});
-const surahSelect=$("#surahSelect"),quranAudio=$("#quranAudio"),quranAudioWrap=$("#quranAudioWrap"),quranNowPlaying=$("#quranNowPlaying"),reciterSlug="abdul_basit_murattal";
-const surahNames=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
-surahNames.forEach((n,i)=>{const o=document.createElement("option");o.value=i+1;o.textContent=`${i+1}. ${n}`;surahSelect.append(o)});
-surahSelect.addEventListener("change",()=>{const num=Number(surahSelect.value);if(!num){quranAudioWrap.classList.remove("active");return}quranAudio.src=`https://download.quranicaudio.com/quran/${reciterSlug}/${String(num).padStart(3,"0")}.mp3`;quranNowPlaying.textContent=`سورة ${surahNames[num-1]} — بصوت الشيخ عبد الباسط عبد الصمد`;quranAudioWrap.classList.add("active");quranAudio.play().catch(()=>{})});
-(function(){const v="?d="+new Date().toISOString().slice(0,10);$("#dailyLink").href="daily.pdf"+v;if(innerWidth>800){const f=$("#dailyFrame");f.src="daily.pdf"+v;f.style.display="block"}fetch("daily.pdf"+v,{method:"HEAD"}).then(r=>{const d=r.headers.get("last-modified");if(d)setText("#dailyDate","آخر تحديث: "+new Date(d).toLocaleDateString("ar-IQ",{day:"numeric",month:"long",year:"numeric"}))}).catch(()=>{})})();
-function normalizeText(v){return String(v||"").normalize("NFD").replace(/[\u0300-\u036f\u064b-\u065f\u0670\u06d6-\u06ed]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").toLowerCase().trim()}
-const searchInput=$("#siteSearch"),cards=$$(".card"),cardIndex=cards.map(c=>normalizeText(c.textContent+" "+(c.dataset.search||"")));
-searchInput.addEventListener("input",()=>{const q=normalizeText(searchInput.value);let vis=0;cards.forEach((c,i)=>{const ok=!q||cardIndex[i].includes(q);c.hidden=!ok;if(ok)vis++});$("#noResults").style.display=vis?"none":"block";setText("#searchStatus",q?`النتائج: ${vis} من ${cards.length}`:"")});
-const CONFIG={githubUser:"mhamalgporee-ctrl",githubRepo:"mhamalgporee-ctrl.github.io",photosFolder:"photos",religiousFolder:"religious",coversFolder:"covers",whatsapp:"9647835025407",cacheMinutes:60,newCoverIndex:0};
-let openModals=[],previousFocus=null;
-function openModal(id){const m=document.getElementById(id);if(!m||!m.hidden)return;if(!openModals.length)previousFocus=document.activeElement;m.hidden=false;openModals.push(m);history.pushState({modal:id,depth:openModals.length},"","#"+id);document.body.classList.add("modal-open");if(id==="videoModal"){const f=$("#youtubeFrame");if(!f.getAttribute("src"))f.src=f.dataset.src}if(id==="galleryModal"){m.querySelector(".modal-panel").scrollTop=0;loadGallery()}if(id==="religiousModal"){m.querySelector(".modal-panel").scrollTop=0;loadReligious()}$("[data-close]",m)?.focus()}
-function hideModal(m){if(!m||m.hidden)return;if(m.id==="videoModal")$("#youtubeFrame").removeAttribute("src");if(m.id==="lightboxModal")$("#lightboxImage").removeAttribute("src");m.hidden=true;openModals=openModals.filter(x=>x!==m);if(!openModals.length){document.body.classList.remove("modal-open");previousFocus?.focus?.()}}
-function closeModal(m){const top=openModals[openModals.length-1],depth=history.state&&history.state.depth;if(top===m&&depth===openModals.length)history.back();else hideModal(m)}
-addEventListener("popstate",()=>{const depth=(history.state&&history.state.depth)||0;while(openModals.length>depth)hideModal(openModals[openModals.length-1])});
-if(/Modal$/.test(location.hash))history.replaceState(null,"",location.pathname+location.search);
-$$("[data-open]").forEach(t=>t.addEventListener("click",e=>{e.preventDefault();openModal(t.dataset.open);closeMenu()}));
-$$(".modal").forEach(m=>{$$("[data-close]",m).forEach(b=>b.addEventListener("click",()=>closeModal(m)));m.addEventListener("click",e=>{if(e.target===m)closeModal(m)})});
-document.addEventListener("keydown",e=>{const top=openModals[openModals.length-1];if(top&&e.key==="Escape")closeModal(top)});
-async function fetchFromJsDelivr(folder){const url=`https://data.jsdelivr.com/v1/packages/gh/${CONFIG.githubUser}/${CONFIG.githubRepo}@main?structure=flat`,r=await fetch(url);if(!r.ok)throw new Error(`تعذّر تحميل الملفات (HTTP ${r.status}).`);const d=await r.json(),prefix="/"+folder+"/";return(d.files||[]).filter(f=>f.name&&f.name.startsWith(prefix)&&!f.name.slice(prefix.length).includes("/")).map(f=>{const n=f.name.slice(prefix.length);return{name:n,download_url:folder+"/"+encodeURIComponent(n)}})}
-async function fetchViaApi(folder){const key="gh:"+folder;try{const c=JSON.parse(sessionStorage.getItem(key));if(c&&Date.now()-c.t<CONFIG.cacheMinutes*60000)return c.d}catch{}const url=`https://api.github.com/repos/${CONFIG.githubUser}/${CONFIG.githubRepo}/contents/${encodeURIComponent(folder)}`,r=await fetch(url,{headers:{Accept:"application/vnd.github+json"}});if(!r.ok)throw new Error(`تعذّر تحميل الملفات (HTTP ${r.status}).`);const d=await r.json(),files=d.filter(i=>i&&i.type==="file"&&i.download_url).map(i=>({name:i.name,download_url:i.download_url}));try{sessionStorage.setItem(key,JSON.stringify({t:Date.now(),d:files}))}catch{}return files}
-async function fetchGitHubFiles(folder){try{return await fetchViaApi(folder)}catch(e){try{const files=await fetchFromJsDelivr(folder);if(files.length)return files}catch{}throw e}}
-const naturalArabicSort=(a,b)=>a.name.localeCompare(b.name,"ar",{numeric:true,sensitivity:"base"}),cleanName=n=>n.replace(/\.[^.]+$/,"").replace(/[_-]+/g," "),isImage=f=>/\.(jpe?g|png|webp|gif|avif)$/i.test(f.name);
-function createBookMockup(src,alt,lazy=true){const wrap=document.createElement("div");wrap.className="book-mockup";const img=document.createElement("img");img.src=src;img.alt=alt;if(lazy){img.loading="lazy";img.decoding="async"}wrap.append(img);return wrap}
-let curShare=null,pendingImg=null;
-const inFB=/FBAN|FBAV|FB_IAB|Instagram|Messenger/i.test(navigator.userAgent);$("#fbNote").hidden=!inFB;
-const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent),isAndroid=/Android/i.test(navigator.userAgent),SITE=location.origin+location.pathname;
-function setShare(url,name,file){curShare=url?{url:new URL(url,location.href).href,name,link:SITE+"?r="+encodeURIComponent(file||"")}:null;$("#imgMenu").hidden=true;$("#shareBar").hidden=!curShare;$("#shareHint").hidden=!curShare||!inFB;$("#shBtn").hidden=!navigator.share;$("#waBtn").hidden=!isMobile;$("#msBtn").hidden=!isMobile}
-async function getBlob(){const r=await fetch(curShare.url);if(!r.ok)throw new Error("fetch");return r.blob()}
-const extOf=b=>(b.type.split("/")[1]||"jpg").replace("jpeg","jpg");
-function openExternal(){if(!curShare)return;if(isAndroid){const u=new URL(curShare.link);location.href="intent://"+u.host+u.pathname+u.search+"#Intent;scheme=https;S.browser_fallback_url="+encodeURIComponent(curShare.link)+";end"}else{copyLink();showToast("افتح قائمة المتصفح واختر «فتح في Safari»")}}
-$("#extBtn").addEventListener("click",openExternal);
-$("#dlBtn").addEventListener("click",async()=>{if(!curShare)return;if(inFB)return openExternal();try{const b=await getBlob(),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=(curShare.name||"image")+"."+extOf(b);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);showToast("جارٍ التحميل…")}catch{showToast("اضغط مطوّلًا على الصورة واختر «حفظ الصورة»")}});
-$("#shBtn").addEventListener("click",async()=>{if(!curShare)return;const text=curShare.name+" — الشرقاط الثقافي الأول\n"+curShare.link;try{const b=await getBlob(),file=new File([b],"image."+extOf(b),{type:b.type});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.share({title:curShare.name,text:curShare.name,url:curShare.link})}catch(e){if(!e||e.name!=="AbortError")copyLink()}});
-$("#waBtn").addEventListener("click",()=>{if(curShare)location.href="whatsapp://send?text="+encodeURIComponent(curShare.name+"\n"+curShare.link)});
-$("#msBtn").addEventListener("click",()=>{if(curShare)location.href="fb-messenger://share/?link="+encodeURIComponent(curShare.link)});
-async function copyLink(){const t=curShare.link;try{await navigator.clipboard.writeText(t);showToast("تم نسخ الرابط");return}catch{}showToast(t)}
-$("#cpBtn").addEventListener("click",()=>curShare&&copyLink());
-async function renderPhotoModal({force,loadedFlag,setLoaded,folder,gridSel,statusSel,emptyMsg,countPrefix,withShare}){
-  if(loadedFlag&&!force)return;
-  const grid=$(gridSel);setText(statusSel,"جارٍ عرض الصور…");grid.replaceChildren();
-  try{
-    const photos=(await fetchGitHubFiles(folder)).filter(isImage).sort(naturalArabicSort);
-    if(!photos.length)return setText(statusSel,emptyMsg);
-    setText(statusSel,countPrefix.replace("{n}",photos.length));
-    const frag=document.createDocumentFragment();
-    photos.forEach(photo=>{
-      const name=cleanName(photo.name),b=document.createElement("button");
-      b.type="button";b.className="gallery-item";if(withShare)b.dataset.file=photo.name;
-      b.append(createBookMockup(photo.download_url,name));
-      b.addEventListener("click",()=>{$("#lightboxImage").src=photo.download_url;$("#lightboxImage").alt=name;setText("#lightboxTitle",name||"عرض الصورة");setShare(withShare?photo.download_url:null,name,photo.name);openModal("lightboxModal")});
-      frag.append(b);
-    });
-    grid.append(frag);setLoaded(true);
-    if(withShare&&pendingImg){const t=$$("#religiousGrid .gallery-item").find(x=>x.dataset.file===pendingImg);pendingImg=null;t&&t.click()}
-  }catch(e){setText(statusSel,e.message||"تعذّر عرض الصور.")}
-}
-let religiousLoaded=false,galleryLoaded=false;
-const loadReligious=(f=false)=>renderPhotoModal({force:f,loadedFlag:religiousLoaded,setLoaded:v=>religiousLoaded=v,folder:CONFIG.religiousFolder,gridSel:"#religiousGrid",statusSel:"#religiousStatus",emptyMsg:"لا توجد صور داخل مجلد religious بعد.",countPrefix:"عدد الصور: {n}. اضغط على أي صورة لتكبيرها وتحميلها.",withShare:true});
-const loadGallery=(f=false)=>renderPhotoModal({force:f,loadedFlag:galleryLoaded,setLoaded:v=>galleryLoaded=v,folder:CONFIG.photosFolder,gridSel:"#galleryGrid",statusSel:"#galleryStatus",emptyMsg:"لا توجد صور مدعومة داخل مجلد photos.",countPrefix:"عدد الصور: {n}. اضغط على أي صورة لتكبيرها.",withShare:false});
-$("#retryReligious").addEventListener("click",()=>loadReligious(true));
-$("#retryGallery").addEventListener("click",()=>loadGallery(true));
-async function loadCovers(){
-  const strip=$("#coversStrip");
-  try{
-    const covers=(await fetchGitHubFiles(CONFIG.coversFolder)).filter(isImage).sort(naturalArabicSort);
-    if(!covers.length)return;
-    covers.forEach((cover,idx)=>{
-      const name=cleanName(cover.name),a=document.createElement("a");a.href="book.html";a.title=name;
-      a.append(createBookMockup(cover.download_url,name));
-      if(idx===CONFIG.newCoverIndex){const b=document.createElement("span");b.className="new-badge";b.textContent="جديد";a.append(b)}
-      strip.append(a);
-    });
-    strip.hidden=false;if(covers.length>1)$("#swipeHint").hidden=false;
-  }catch{}
-}
-loadCovers();
-if(CONFIG.whatsapp){const waf=$("#waFooter");waf.href=`https://wa.me/${CONFIG.whatsapp}?text=`+encodeURIComponent("السلام عليكم، أود إرسال ملاحظة عبر موقع الشرقاط الثقافي الأول.");waf.hidden=false}
-const pledgeBook=$("#pledgeBook"),bookBtn=$("#bookLink"),syncPledge=()=>bookBtn.setAttribute("aria-disabled",String(!pledgeBook.checked));
-pledgeBook.addEventListener("change",syncPledge);syncPledge();
-bookBtn.addEventListener("click",e=>{if(!pledgeBook.checked){e.preventDefault();showToast("يرجى تحديد خانة التعهّد أولًا.")}});
-const backToTop=$("#backToTop");
-addEventListener("scroll",()=>backToTop.classList.toggle("visible",scrollY>450),{passive:true});
-backToTop.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
-setText("#year",new Date().getFullYear());
-(function(){
-  const text="الشرقاط الثقافي الأول — الثقافة والتراث والذاكرة من الشرقاط إلى العالم",url=SITE,sh=$("#siteShareBtn");
-  sh.hidden=!navigator.share;
-  sh.addEventListener("click",async()=>{try{await navigator.share({title:"الشرقاط الثقافي الأول",text,url})}catch(e){if(!e||e.name!=="AbortError")copy()}});
-  $("#siteWa").hidden=!isMobile;$("#siteMs").hidden=!isMobile;
-  $("#siteWa").addEventListener("click",()=>{location.href="whatsapp://send?text="+encodeURIComponent(text+"\n"+url)});
-  $("#siteMs").addEventListener("click",()=>{location.href="fb-messenger://share/?link="+encodeURIComponent(url)});
-  async function copy(){try{await navigator.clipboard.writeText(url);showToast("تم نسخ رابط الموقع");return}catch{}showToast(url)}
-  $("#siteCp").addEventListener("click",copy);
-})();
-(function(){const r=new URLSearchParams(location.search).get("r");if(!r)return;pendingImg=r;history.replaceState(null,"",location.pathname);openModal("religiousModal")})();
-if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
-</script>
+
+<script src="app.js" defer></script>
 </body>
 </html>
