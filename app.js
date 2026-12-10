@@ -68,14 +68,7 @@ const SECTIONS = [
     search: "الكتب المؤلفات كتاب الرجل المرأة عشرة العمر بلاد الرافدين ديوان شعر قصائد book",
     extraHtml: `
       <div class="covers-strip" id="coversStrip" hidden></div>
-      <p class="swipe-hint" id="swipeHint" hidden>← اسحب لمزيد من الكتب</p>
-      <div class="poem-box books-poem">
-        <h2 class="poem-title">الشَّرقَاط</h2>
-        <div class="verse"><span>أَبكِي عَلَى عَهدٍ مَضَى وَهُوَ مُزهِرٌ</span><span>وَأَندُبُ مَجدًا كَانَ لِلدَّهرِ مَطلَعَا</span></div>
-        <div class="verse"><span>زَمَانٌ بِهِ كَانَت شِيَمٌ وَفَضَائِلٌ</span><span>تُضِيءُ دُرُوبَ المَجدِ نُورًا مُشَعشِعَا</span></div>
-        <div class="verse"><span>وَتَبقَى لَنَا فِي كُلِّ حِينٍ بَقِيَّةٌ</span><span>تُحيِي بِذِكرِ الطِّيبِ قَلبًا وَمَسمَعَا</span></div>
-        <div class="poem-sign">مُحَمَّد عَلِيّ أَحمَد الحَطَّاب الجَبُورِيّ</div>
-      </div>`
+      <p class="swipe-hint" id="swipeHint" hidden>← اسحب لمزيد من الكتب</p>`
   },
   { icon: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', title: "الشرقاط", desc: "نبذة عن الشرقاط: تاريخها وملامحها وموروثها الثقافي والاجتماعي.", href: "shirqat.html", cta: "اقرأ عن الشرقاط ←", search: "الشرقاط المدينة العراق تاريخ تراث shirqat" },
   { icon: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h12M6 10h12"/>', title: "سيرة بعض علماء الدين في الشرقاط", desc: "سِيَر عطرة وأعلام، وتوثيق لتاريخ علماء الشرقاط الأجلّاء رحمهم الله.", href: "scholars.html", cta: "تصفّح سِيَر العلماء ←", search: "علماء الشرقاط رحمهم الله ملا مرعي هايس الفقه الدين ulama scholars" },
