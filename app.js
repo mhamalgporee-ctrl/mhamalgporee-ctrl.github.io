@@ -64,7 +64,7 @@ const SECTIONS = [
     title: "المكتبة والمؤلفات",
     desc: "تصفّح الكتب والدواوين والروايات والمؤلفات المنشورة.",
     href: "book.html",
-    cta: "تصفّح المؤلفات ←",
+    cta: "تصفّح المؤلفات اضغط هنا←",
     search: "الكتب المؤلفات كتاب الرجل المرأة عشرة العمر بلاد الرافدين ديوان شعر قصائد book",
     extraHtml: `
       <div class="covers-strip" id="coversStrip" hidden></div>
