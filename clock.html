@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ساعة موقع الشرقاط الثقافي الاول</title>
+<style>
+  body {
+    margin: 0;
+    padding: 20px;
+    background-color: #f8f9fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .shirqat-clock-wrapper {
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 15px;
+    border-radius: 16px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  }
+
+  .clock-container {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* عبارة هادئة داخل الساعة لا تؤثر على العقارب أو الورد */
+  .clock-watermark {
+    position: absolute;
+    top: 66%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    color: rgba(120, 120, 120, 0.42);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+    z-index: 1;
+  }
+
+  /* إكليل الورد الأحمر */
+  .rose-wreath {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 2px solid #2d3e28;
+    opacity: 0.7;
+  }
+
+  .rose {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background: radial-gradient(circle at 30% 30%, #ff2a2a, #9e0000 65%, #4a0000);
+    border-radius: 50%;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.25), inset 0 0 6px rgba(255,150,150,0.3);
+    transform: translate(-50%, -50%);
+    z-index: 2;
+  }
+
+  .rose::after {
+    content: '';
+    position: absolute;
+    top: 6px; left: 6px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.18);
+    border-bottom-color: transparent;
+  }
+
+  .rose.small {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* الأرقام */
+  .clock-number {
+    position: absolute;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 26px;
+    font-weight: bold;
+    color: #111111;
+    transform: translate(-50%, -50%);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    z-index: 3;
+  }
+
+  /* العقارب */
+  .hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    background: #111111;
+    border-radius: 10px 10px 0 0;
+    z-index: 5;
+  }
+
+  .hour-hand {
+    width: 6px;
+    height: 68px;
+    margin-left: -3px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .minute-hand {
+    width: 4px;
+    height: 92px;
+    margin-left: -2px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .second-hand {
+    width: 2px;
+    height: 100px;
+    margin-left: -1px;
+    background: #a80000;
+    z-index: 6;
+  }
+
+  .center-dot {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #111111;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    z-index: 10;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.3);
+  }
+
+  /* معلومات الوقت والتاريخ */
+  .clock-info {
+    text-align: center;
+    margin-top: 20px;
+    color: #222222;
+    width: 100%;
+  }
+
+  .digital-time {
+    font-size: 22px;
+    font-weight: bold;
+    color: #8b0000;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+  }
+
+  .date-text {
+    font-size: 15px;
+    color: #333333;
+    margin: 4px 0;
+    line-height: 1.5;
+  }
+
+  .platform-tag {
+    font-size: 12px;
+    color: #777777;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<div class="shirqat-clock-wrapper">
+  <div class="clock-container" id="roseClock">
+    <div class="rose-wreath"></div>
+    <div class="clock-watermark">موقع الشرقاط الثقافي الاول</div>
+    <!-- العقارب -->
+    <div class="hand hour-hand" id="hourHand"></div>
+    <div class="hand minute-hand" id="minuteHand"></div>
+    <div class="hand second-hand" id="secondHand"></div>
+    <div class="center-dot"></div>
+  </div>
+
+  <div class="clock-info">
+    <div class="digital-time" id="digitalTime">--:--:--</div>
+    <div class="date-text" id="gregorianDate">جاري التحميل</div>
+    <div class="date-text" id="hijriDate"></div>
+    <div class="platform-tag">توقيت الشرقاط العراق</div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    const clock = document.getElementById('roseClock');
+    const centerX = 160;
+    const centerY = 160;
+
+    // توزيع الأرقام 1 إلى 12 بشكل دائري متناسق
+    const numRadius = 136;
+    for (let i = 1; i <= 12; i++) {
+      const angle = (i * 30 - 90) * (Math.PI / 180);
+      const x = centerX + numRadius * Math.cos(angle);
+      const y = centerY + numRadius * Math.sin(angle);
+      const numEl = document.createElement('div');
+      numEl.className = 'clock-number';
+      numEl.textContent = i;
+      numEl.style.left = x + 'px';
+      numEl.style.top = y + 'px';
+      clock.appendChild(numEl);
+    }
+
+    // توزيع ورود الجوري الحمراء على الإكليل
+    const roseRadius = 104;
+    const rosePositions = [0, 28, 55, 85, 118, 145, 175, 205, 232, 260, 290, 322];
+    rosePositions.forEach((deg, idx) => {
+      const angle = (deg - 90) * (Math.PI / 180);
+      const r = roseRadius + (idx % 2 === 0 ? 3 : -3);
+      const x = centerX + r * Math.cos(angle);
+      const y = centerY + r * Math.sin(angle);
+      const rose = document.createElement('div');
+      rose.className = idx % 3 === 0 ? 'rose small' : 'rose';
+      rose.style.left = x + 'px';
+      rose.style.top = y + 'px';
+      clock.appendChild(rose);
+    });
+
+    function updateClock() {
+      const now = new Date();
+      const baghdadTimeStr = now.toLocaleString('en-US', { timeZone: 'Asia/Baghdad' });
+      const baghdadDate = new Date(baghdadTimeStr);
+
+      const seconds = baghdadDate.getSeconds();
+      const minutes = baghdadDate.getMinutes();
+      const hours = baghdadDate.getHours();
+
+      const secDeg = seconds * 6;
+      const minDeg = minutes * 6 + seconds * 0.1;
+      const hourDeg = (hours % 12) * 30 + minutes * 0.5;
+
+      document.getElementById('secondHand').style.transform = `rotate(${secDeg}deg)`;
+      document.getElementById('minuteHand').style.transform = `rotate(${minDeg}deg)`;
+      document.getElementById('hourHand').style.transform = `rotate(${hourDeg}deg)`;
+
+      const timeFormatted = new Intl.DateTimeFormat('ar-IQ', {
+        timeZone: 'Asia/Baghdad',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      }).format(now);
+      document.getElementById('digitalTime').textContent = timeFormatted;
+
+      const gregorian = new Intl.DateTimeFormat('ar-IQ', {
+        timeZone: 'Asia/Baghdad',
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      }).format(now);
+      document.getElementById('gregorianDate').textContent = gregorian;
+
+      const hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+        timeZone: 'Asia/Baghdad',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      }).format(now);
+      document.getElementById('hijriDate').textContent = hijri;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  })();
+</script>
+
+</body>
+</html>
