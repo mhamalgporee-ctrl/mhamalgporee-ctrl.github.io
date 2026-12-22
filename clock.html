@@ -6,7 +6,7 @@
 <title>ساعة موقع الشرقاط الثقافي الاول</title>
 <style>
   html, body { margin:0; padding:0; background:transparent; display:flex; align-items:center; justify-content:center; width:100%; height:100%; overflow:hidden; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-  .shirqat-clock-wrapper { background:#12151a; display:flex; flex-direction:column; align-items:center; padding:9px 6px 9px; border:1px solid #b8903f; border-radius:14px; width:230px; box-shadow:0 2px 10px rgba(0,0,0,.08); box-sizing:border-box; }
+  .shirqat-clock-wrapper { background:#12151a; display:flex; flex-direction:column; align-items:center; padding:9px 6px 9px; border-radius:14px; width:230px; box-sizing:border-box; }
   #roseClock { width:204px; height:204px; display:block; direction:ltr; }
   .clock-info { text-align:center; margin-top:6px; color:#f4efe2; width:100%; }
   .digital-time { font-size:13px; font-weight:bold; color:#f1d88f; margin-bottom:2px; }
@@ -33,6 +33,7 @@
     <circle cx="200" cy="200" r="164" fill="none" stroke="#14233c" stroke-width="1"/>
     <circle cx="200" cy="200" r="151" fill="none" stroke="#14233c" stroke-width="1"/>
     <g id="numbers" font-family="'Times New Roman', Georgia, serif" font-size="29" fill="#14233c" text-anchor="middle"></g>
+    <text x="200" y="140" text-anchor="middle" font-size="13" fill="#8a6a28" direction="rtl">تصميم محمد علي احمد الحطاب</text>
     <text x="200" y="262" text-anchor="middle" font-size="13" fill="#8a6a28" direction="rtl">موقع الشرقاط الثقافي الاول</text>
 
     <g id="hourHand"><path d="M200 108L208 200L200 224L192 200Z" fill="#14233c"/></g>
@@ -68,7 +69,7 @@
     }
     roman.forEach((n, idx) => {
       const angle = ((idx + 1) * 30 - 90) * (Math.PI / 180);
-      add('text', { x: 200 + 128 * Math.cos(angle), y: 210 + 128 * Math.sin(angle) }).textContent = n;
+      add('text', { x: 200 + 123 * Math.cos(angle), y: 210 + 123 * Math.sin(angle) }).textContent = n;
     });
 
     function rotate(id, deg) {
